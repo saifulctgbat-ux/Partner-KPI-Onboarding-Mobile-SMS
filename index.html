@@ -1,0 +1,4110 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Partner KPI Communication CTG South Area — SMS Dispatch Tool" />
+
+  <!-- PWA / theme -->
+  <meta name="theme-color" content="#00c9a7" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="mobile-web-app-capable" content="yes" />
+
+  <!-- Apple PWA -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="KPI Comm Tool" />
+
+  <title>Partner KPI Communication · CTG South Area</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+
+  <!-- Fonts: non-render-blocking async load -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" /></noscript>
+  <style>
+/* ══════════════════════════════════════════════════════════════
+   YLP Partner Tool · style.css
+   Design: Deep teal-navy glassmorphism, JetBrains Mono data
+   Palette: 
+     --ink-900  #0a0c16  (darkest bg)
+     --ink-800  #0d1024  (card bg dark)
+     --ink-700  #141828  (elevated)
+     --glass    rgba(255,255,255,0.06) (glass surface)
+     --teal     #00c9a7  (primary accent — YLP green-teal)
+     --teal-dim #007a65
+     --amber    #f5c842  (points / gold)
+     --coral    #ff6b6b  (warn)
+     --mist     rgba(200,220,240,0.55) (light mode glass)
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── RESET & BASE ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* Palette */
+  --teal:         #00c9a7;
+  --teal-glow:    rgba(0, 201, 167, 0.18);
+  --teal-dim:     #007a65;
+  --amber:        #f5c842;
+  --amber-glow:   rgba(245, 200, 66, 0.15);
+  --coral:        #ff6b6b;
+  --coral-glow:   rgba(255, 107, 107, 0.15);
+  --sky:          #4fc3f7;
+
+  /* Typography */
+  --font-body:  'Inter', system-ui, sans-serif;
+  --font-mono:  'JetBrains Mono', 'Courier New', monospace;
+
+  /* Sizing */
+  --radius-sm:   8px;
+  --radius-md:   14px;
+  --radius-lg:   20px;
+  --radius-xl:   28px;
+  --bar-height:  60px;
+  --nav-height:  70px;
+  --card-gutter: 16px;
+
+  /* Transitions */
+  --ease-out:  cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in:   cubic-bezier(0.64, 0, 0.78, 0);
+  --t-fast:    140ms;
+  --t-med:     240ms;
+  --t-slow:    380ms;
+}
+
+/* ── DARK THEME TOKENS ──────────────────────────────────────── */
+[data-theme="dark"] {
+  --bg-base:        #0a0c16;
+  --bg-raised:      #0d1024;
+  --bg-elevated:    #141828;
+  --glass-bg:       rgba(255, 255, 255, 0.045);
+  --glass-border:   rgba(255, 255, 255, 0.09);
+  --glass-hover:    rgba(255, 255, 255, 0.07);
+  --glass-inset:    rgba(0, 0, 0, 0.3);
+  --glass-blur:     16px;
+  --text-primary:   #e8edf5;
+  --text-secondary: #8a9bb5;
+  --text-tertiary:  #4a5a72;
+  --text-inverse:   #0a0c16;
+  --shadow-card:    0 8px 32px rgba(0,0,0,0.45), 0 1px 0 rgba(255,255,255,0.04) inset;
+  --shadow-btn:     0 4px 16px rgba(0,201,167,0.3);
+  --shadow-toast:   0 12px 40px rgba(0,0,0,0.6);
+  --gradient-hero:  linear-gradient(135deg, #0d1024 0%, #0a1520 50%, #0a0c16 100%);
+  --gradient-card:  linear-gradient(145deg, rgba(255,255,255,0.055) 0%, rgba(255,255,255,0.02) 100%);
+  --gradient-accent: linear-gradient(135deg, #00c9a7, #007a65);
+  --ring-focus:     0 0 0 2px rgba(0,201,167,0.45);
+}
+
+/* ── LIGHT THEME TOKENS ─────────────────────────────────────── */
+[data-theme="light"] {
+  --bg-base:        #f0f4f8;
+  --bg-raised:      #ffffff;
+  --bg-elevated:    #e8eef6;
+  --glass-bg:       rgba(255, 255, 255, 0.65);
+  --glass-border:   rgba(0, 0, 0, 0.08);
+  --glass-hover:    rgba(255, 255, 255, 0.85);
+  --glass-inset:    rgba(0, 0, 0, 0.05);
+  --glass-blur:     20px;
+  --text-primary:   #0f1724;
+  --text-secondary: #4a5a72;
+  --text-tertiary:  #8a9bb5;
+  --text-inverse:   #f0f4f8;
+  --shadow-card:    0 4px 24px rgba(0,0,0,0.10), 0 1px 0 rgba(255,255,255,0.9) inset;
+  --shadow-btn:     0 4px 16px rgba(0,167,130,0.25);
+  --shadow-toast:   0 8px 32px rgba(0,0,0,0.18);
+  --gradient-hero:  linear-gradient(135deg, #dbeaf7 0%, #eaf4f0 50%, #f0f4f8 100%);
+  --gradient-card:  linear-gradient(145deg, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0.5) 100%);
+  --gradient-accent: linear-gradient(135deg, #00c9a7, #00a67e);
+  --ring-focus:     0 0 0 2px rgba(0,167,130,0.4);
+}
+
+/* ── DOCUMENT ──────────────────────────────────────────────── */
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  touch-action: pan-y;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-base);
+  color: var(--text-primary);
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  transition: background var(--t-slow) var(--ease-out),
+              color var(--t-med) var(--ease-out);
+  background-image: var(--gradient-hero);
+  background-attachment: fixed;
+}
+
+/* Ambient mesh for dark mode */
+[data-theme="dark"] body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 20% 10%, rgba(0,201,167,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 50% at 80% 90%, rgba(79,195,247,0.04) 0%, transparent 55%);
+}
+
+/* ── GLASS CARD ─────────────────────────────────────────────── */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.5);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.5);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  background-image: var(--gradient-card);
+  position: relative;
+  z-index: 1;
+  transition: border-color var(--t-med) var(--ease-out),
+              box-shadow var(--t-med) var(--ease-out);
+}
+
+.glass-inset {
+  background: var(--glass-inset);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+}
+
+/* ── APP BAR ────────────────────────────────────────────────── */
+.app-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--bar-height);
+  padding: 0 var(--card-gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px) saturate(1.8);
+  -webkit-backdrop-filter: blur(24px) saturate(1.8);
+  border-bottom: 1px solid var(--glass-border);
+  transition: background var(--t-slow) var(--ease-out);
+}
+
+.app-bar__left  { display: flex; align-items: center; gap: 10px; }
+.app-bar__right { display: flex; align-items: center; gap: 10px; }
+
+.app-bar__logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-badge {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--text-inverse);
+  background: var(--gradient-accent);
+  padding: 4px 8px;
+  border-radius: 6px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.app-bar__title-group { display: flex; flex-direction: column; gap: 1px; }
+
+.app-bar__title {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.app-bar__subtitle {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  transition: background var(--t-fast), transform var(--t-fast);
+  color: var(--text-primary);
+}
+.icon-btn:hover  { background: var(--glass-hover); transform: scale(1.08); }
+.icon-btn:active { transform: scale(0.94); }
+.icon-btn:focus-visible { outline: none; box-shadow: var(--ring-focus); }
+
+.sync-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-tertiary);
+  transition: background var(--t-med);
+}
+.sync-dot.active  { background: var(--teal); box-shadow: 0 0 6px var(--teal); }
+.sync-dot.loading {
+  background: var(--amber);
+  animation: pulse-dot 1s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.75); }
+}
+
+/* ── MAIN SCROLL ────────────────────────────────────────────── */
+.main-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 12px var(--card-gutter) calc(var(--nav-height) + 20px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  scroll-padding-top: var(--bar-height);
+}
+
+/* ── SECTION SHARED ─────────────────────────────────────────── */
+.section { display: flex; flex-direction: column; gap: 10px; }
+
+.section__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2px;
+}
+
+.section__title {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.section__badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 20px;
+  background: var(--teal-glow);
+  color: var(--teal);
+  border: 1px solid rgba(0,201,167,0.2);
+  letter-spacing: 0.04em;
+}
+
+/* ── UPLOAD SECTION ─────────────────────────────────────────── */
+.upload-zone {
+  padding: 20px var(--card-gutter);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: border-color var(--t-med), background var(--t-med);
+  border-style: dashed;
+  border-width: 1.5px;
+  border-color: var(--glass-border);
+}
+
+.upload-zone:hover,
+.upload-zone:focus-within {
+  border-color: var(--teal);
+  background: var(--teal-glow);
+}
+
+.upload-zone.drag-over {
+  border-color: var(--teal);
+  background: var(--teal-glow);
+  transform: scale(1.01);
+}
+
+.upload-zone:focus-visible { outline: none; box-shadow: var(--ring-focus); }
+
+.file-input-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.upload-zone__icon { font-size: 28px; flex-shrink: 0; }
+
+.upload-zone__text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.upload-zone__primary {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.upload-zone__secondary {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--text-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.file-loaded-bar {
+  padding: 12px var(--card-gutter);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-color: rgba(0,201,167,0.25);
+  background: rgba(0,201,167,0.06);
+}
+
+.file-loaded-bar__icon { font-size: 18px; flex-shrink: 0; }
+
+.file-loaded-bar__info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.file-loaded-bar__name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-loaded-bar__meta {
+  font-size: 11px;
+  color: var(--teal);
+  font-family: var(--font-mono);
+}
+
+/* ── STATS GRID ─────────────────────────────────────────────── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.stat-card {
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 80px;
+}
+
+.stat-card--accent {
+  grid-column: span 2;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  background: linear-gradient(135deg, rgba(0,201,167,0.12) 0%, rgba(0,201,167,0.04) 100%);
+  border-color: rgba(0,201,167,0.25);
+}
+
+.stat-card--accent .stat-card__label { flex: 1; }
+
+.stat-card__label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.stat-card__value {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.stat-card__value--mono   { font-family: var(--font-mono); font-size: 22px; }
+.stat-card__value--sm     { font-size: 18px; }
+.stat-card__value--warn   { color: var(--coral); }
+.stat-card__value--gold   { color: var(--amber); }
+
+.stat-card__sub {
+  font-size: 10px;
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stat-card__sub--overflow {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* Inline progress bar (sent count) */
+.stat-card__progress {
+  height: 3px;
+  background: var(--glass-inset);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-top: 2px;
+}
+
+.progress-bar {
+  height: 100%;
+  background: var(--gradient-accent);
+  border-radius: 99px;
+  transition: width var(--t-slow) var(--ease-out);
+}
+
+.progress-bar--gold {
+  background: linear-gradient(90deg, var(--amber) 0%, #f59e0b 100%);
+}
+
+/* ── SEARCH ─────────────────────────────────────────────────── */
+.search-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  border-radius: 50px;
+}
+
+.search-wrapper__icon { font-size: 16px; flex-shrink: 0; }
+
+.search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  padding: 13px 0;
+  caret-color: var(--teal);
+}
+
+.search-input::placeholder { color: var(--text-tertiary); }
+
+.search-results-meta {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+  padding: 0 4px;
+  min-height: 16px;
+}
+
+/* ── PARTNER CARD ───────────────────────────────────────────── */
+.partner-card {
+  padding: 18px var(--card-gutter);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border-color: var(--glass-border);
+  animation: slide-up var(--t-med) var(--ease-out);
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.partner-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.partner-card__index { display: flex; align-items: baseline; gap: 5px; }
+
+.index-chip {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--teal);
+  background: var(--teal-glow);
+  padding: 2px 8px;
+  border-radius: 20px;
+  border: 1px solid rgba(0,201,167,0.2);
+}
+
+.index-of {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+}
+
+/* Status badge */
+.status-badge {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+.status-badge[data-status="pending"] {
+  background: var(--amber-glow);
+  color: var(--amber);
+  border: 1px solid rgba(245,200,66,0.25);
+}
+
+.status-badge[data-status="sent"] {
+  background: var(--teal-glow);
+  color: var(--teal);
+  border: 1px solid rgba(0,201,167,0.25);
+}
+
+.status-badge[data-status="skipped"] {
+  background: var(--coral-glow);
+  color: var(--coral);
+  border: 1px solid rgba(255,107,107,0.25);
+}
+
+/* Identity row */
+.partner-card__identity {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.partner-card__name {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  flex: 1;
+}
+
+.partner-card__points-pill {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--amber-glow);
+  border: 1px solid rgba(245,200,66,0.25);
+  border-radius: 20px;
+  padding: 5px 12px;
+  flex-shrink: 0;
+}
+
+.points-star  { font-size: 14px; }
+.points-value {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--amber);
+  line-height: 1;
+}
+.points-label { font-size: 10px; color: var(--text-secondary); }
+
+/* Contact row */
+.partner-card__contact {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--glass-inset);
+  border-radius: var(--radius-sm);
+}
+
+.contact-icon  { font-size: 16px; }
+.contact-number {
+  flex: 1;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
+  letter-spacing: 0.04em;
+}
+
+/* Message block */
+.partner-card__message-block { display: flex; flex-direction: column; gap: 8px; }
+
+.message-block__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.message-block__label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.message-block__body {
+  padding: 12px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  border-radius: var(--radius-sm);
+  max-height: 160px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  scrollbar-width: thin;
+  scrollbar-color: var(--glass-border) transparent;
+}
+
+.message-block__body::-webkit-scrollbar { width: 4px; }
+.message-block__body::-webkit-scrollbar-thumb { background: var(--glass-border); border-radius: 2px; }
+
+/* Card footer */
+.partner-card__footer { border-top: 1px solid var(--glass-border); padding-top: 10px; }
+
+.card-timestamp {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+}
+
+/* Empty / no-results states */
+.empty-state,
+.no-results {
+  padding: 40px var(--card-gutter);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.empty-state__icon,
+.no-results__icon { font-size: 40px; }
+
+.empty-state__text,
+.no-results__text {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.empty-state__sub { font-size: 13px; color: var(--text-secondary); }
+
+/* ── BUTTONS ────────────────────────────────────────────────── */
+button { cursor: pointer; font-family: inherit; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: none;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-family: var(--font-body);
+  text-align: center;
+  transition:
+    background var(--t-fast),
+    box-shadow var(--t-fast),
+    transform var(--t-fast),
+    opacity var(--t-fast);
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn:disabled { opacity: 0.38; cursor: not-allowed; }
+.btn:not(:disabled):active { transform: scale(0.96); }
+.btn:focus-visible { outline: none; box-shadow: var(--ring-focus); }
+
+/* Sizes */
+.btn--xs  { font-size: 11px; padding: 4px 10px; border-radius: 8px; }
+.btn--sm  { font-size: 12px; padding: 7px 16px; }
+.btn--md  { font-size: 14px; padding: 10px 20px; }
+.btn--lg  { font-size: 15px; padding: 14px 20px; border-radius: var(--radius-lg); }
+
+/* Variants */
+.btn--primary {
+  background: var(--gradient-accent);
+  color: #fff;
+  border: none;
+}
+.btn--primary:not(:disabled):hover { box-shadow: var(--shadow-btn); filter: brightness(1.08); }
+
+.btn--secondary {
+  background: rgba(79,195,247,0.15);
+  color: var(--sky);
+  border: 1px solid rgba(79,195,247,0.25);
+}
+.btn--secondary:not(:disabled):hover { background: rgba(79,195,247,0.22); }
+
+.btn--outline {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--glass-border);
+}
+.btn--outline:not(:disabled):hover { background: var(--glass-hover); }
+
+.btn--ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border: none;
+}
+.btn--ghost:not(:disabled):hover { color: var(--text-primary); background: var(--glass-bg); }
+
+/* Action button layout */
+.action-btn {
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+/* Full-width send button (top row) */
+.action-btn--full {
+  width: 100%;
+  justify-content: center;
+  margin-bottom: 10px;
+  flex: unset;
+  padding: 16px 20px;
+}
+
+/* Partner list skipped dim */
+.partner-list-item.is-skipped { opacity: 0.55; }
+
+.btn__icon { font-size: 22px; line-height: 1; }
+.btn__text { font-size: 15px; font-weight: 700; }
+.btn__sub  { font-size: 10px; font-weight: 400; opacity: 0.7; font-family: var(--font-mono); }
+.btn__badge {
+  font-size: 10px;
+  font-family: var(--font-mono);
+  background: var(--teal-glow);
+  color: var(--teal);
+  padding: 1px 7px;
+  border-radius: 20px;
+  margin-left: 4px;
+}
+
+/* Actions grid */
+.actions-grid {
+  display: flex;
+  gap: 10px;
+}
+
+.actions-grid--three {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr 1fr;
+  gap: 10px;
+}
+
+.export-btn {
+  width: 100%;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.copy-btn { flex-shrink: 0; }
+
+/* ── PARTNER LIST (search results) ───────────────────────────── */
+.partner-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.partner-list-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  cursor: pointer;
+  transition: background var(--t-fast), border-color var(--t-fast);
+}
+
+.partner-list-item:hover { background: var(--glass-hover); border-color: var(--teal); }
+.partner-list-item:focus-visible { outline: none; box-shadow: var(--ring-focus); }
+
+.partner-list-item.is-sent { opacity: 0.55; }
+
+.list-item__avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--teal-glow);
+  border: 1px solid rgba(0,201,167,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--teal);
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+}
+
+.list-item__info { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+
+.list-item__name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.list-item__mobile {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--text-tertiary);
+}
+
+.list-item__pts {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--amber);
+  flex-shrink: 0;
+}
+
+/* ── BOTTOM NAV ─────────────────────────────────────────────── */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: var(--nav-height);
+  padding: 0 8px;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  display: flex;
+  align-items: center;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  border-bottom: none;
+  gap: 0;
+}
+
+.nav-tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 8px 4px;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-md);
+  color: var(--text-tertiary);
+  cursor: pointer;
+  transition: color var(--t-fast), background var(--t-fast);
+}
+
+.nav-tab:hover         { color: var(--text-secondary); background: var(--glass-bg); }
+.nav-tab--active       { color: var(--teal); }
+.nav-tab:focus-visible { outline: none; box-shadow: var(--ring-focus); }
+
+.nav-tab__icon  { font-size: 20px; line-height: 1; }
+.nav-tab__label { font-size: 10px; font-weight: 600; letter-spacing: 0.04em; }
+
+/* ── TOAST ──────────────────────────────────────────────────── */
+.toast-container {
+  position: fixed;
+  bottom: calc(var(--nav-height) + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+  width: calc(100% - 32px);
+  max-width: 400px;
+}
+
+.toast {
+  background: var(--bg-elevated);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  box-shadow: var(--shadow-toast);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  animation: toast-in var(--t-med) var(--ease-out);
+  pointer-events: all;
+}
+
+.toast--success { border-color: rgba(0,201,167,0.3); }
+.toast--error   { border-color: rgba(255,107,107,0.3); }
+.toast--info    { border-color: rgba(79,195,247,0.3); }
+
+.toast.toast--out { animation: toast-out var(--t-med) var(--ease-in) forwards; }
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes toast-out {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to   { opacity: 0; transform: translateY(-8px) scale(0.96); }
+}
+
+/* ── MODAL ──────────────────────────────────────────────────── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--card-gutter);
+  animation: fade-in var(--t-fast);
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.modal {
+  padding: 24px;
+  max-width: 320px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: scale-in var(--t-med) var(--ease-out);
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.94) translateY(10px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal__title { font-size: 17px; font-weight: 700; color: var(--text-primary); }
+.modal__body  { font-size: 14px; color: var(--text-secondary); line-height: 1.5; }
+.modal__actions { display: flex; gap: 10px; justify-content: flex-end; }
+
+/* ── UTILITY CLASSES ────────────────────────────────────────── */
+[hidden] { display: none !important; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}
+
+/* Shimmer skeleton loader */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--glass-bg) 25%,
+    var(--glass-hover) 50%,
+    var(--glass-bg) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 4px;
+  color: transparent;
+}
+
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to   { background-position: -200% 0; }
+}
+
+/* ── REDUCED MOTION ─────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── RESPONSIVE — larger phones / tablet ────────────────────── */
+@media (min-width: 480px) {
+  :root { --card-gutter: 20px; }
+  .stats-grid { grid-template-columns: repeat(3, 1fr); }
+  .stat-card--accent { grid-column: span 3; }
+  .partner-card__name { font-size: 22px; }
+}
+
+@media (min-width: 640px) {
+  .main-scroll { max-width: 480px; margin: 0 auto; }
+  .app-bar     { max-width: 480px; margin: 0 auto; padding: 0 20px; }
+  .bottom-nav  { max-width: 480px; left: 50%; right: auto; transform: translateX(-50%); border-radius: var(--radius-xl); bottom: 12px; }
+  .toast-container { bottom: calc(var(--nav-height) + 24px); }
+}
+
+/* ══════════════════════════════════════════════
+   PWA — Install banner, offline bar, update bar
+══════════════════════════════════════════════ */
+
+/* Standalone mode: hide install banner if already installed */
+@media (display-mode: standalone) {
+  .pwa-install-banner { display: none !important; }
+}
+
+/* iOS standalone */
+@media (display-mode: standalone) and (-webkit-min-device-pixel-ratio: 1) {
+  .app-bar { padding-top: max(12px, env(safe-area-inset-top)); }
+  .bottom-nav { padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+}
+
+/* Safe area insets (notch/home bar) */
+.app-bar {
+  padding-top: max(0px, env(safe-area-inset-top));
+}
+.bottom-nav {
+  padding-bottom: max(0px, env(safe-area-inset-bottom));
+}
+.main-scroll {
+  padding-left:  env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/* ── Install banner ─────────────────────────── */
+.pwa-install-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  background: linear-gradient(135deg, rgba(0,201,167,.18) 0%, rgba(99,102,241,.18) 100%);
+  border-bottom: 1px solid rgba(0,201,167,.25);
+  backdrop-filter: blur(8px);
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  animation: slideDown .3s var(--ease-out);
+}
+
+.pwa-install-banner__icon {
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.pwa-install-banner__text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.pwa-install-banner__text strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.pwa-install-banner__text span {
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.3;
+}
+
+.pwa-install-banner__dismiss {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px;
+  line-height: 1;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  transition: color var(--t-fast);
+}
+.pwa-install-banner__dismiss:hover { color: var(--text-primary); }
+
+/* ── Offline bar ────────────────────────────── */
+.offline-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 7px 16px;
+  background: rgba(245, 158, 11, .15);
+  border-bottom: 1px solid rgba(245, 158, 11, .3);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--amber);
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 199;
+}
+
+/* ── SW update bar ──────────────────────────── */
+.sw-update-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 7px 16px;
+  background: rgba(99, 102, 241, .15);
+  border-bottom: 1px solid rgba(99, 102, 241, .3);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  position: sticky;
+  top: 0;
+  z-index: 198;
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-100%); opacity: 0; }
+  to   { transform: translateY(0);     opacity: 1; }
+}
+
+/* ── Font fallback (loaded async) ──────────── */
+body {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+code, .stat-card__value--mono {
+  font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, monospace;
+}
+
+/* ── List overflow hint (virtualized search results) ── */
+.partner-list-more {
+  padding: 10px 16px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  font-style: italic;
+}
+
+/* ── TSA LOCATION FILTER ─────────────────────────── */
+.tsa-filter-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tsa-filter-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tsa-filter-dropdown-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.tsa-filter-select {
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 10px 36px 10px 14px;
+  cursor: pointer;
+  transition: border-color var(--t-fast), background var(--t-fast), box-shadow var(--t-fast);
+  outline: none;
+  line-height: 1.4;
+}
+
+.tsa-filter-select:hover {
+  border-color: var(--teal);
+  background: var(--glass-hover);
+}
+
+.tsa-filter-select:focus {
+  border-color: var(--teal);
+  box-shadow: var(--ring-focus);
+}
+
+.tsa-filter-select option {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+.tsa-dropdown-arrow {
+  position: absolute;
+  right: 12px;
+  pointer-events: none;
+  color: var(--teal);
+  font-size: 12px;
+  line-height: 1;
+}
+
+.tsa-filter-meta {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+  min-height: 16px;
+}
+
+.partner-card__location-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: rgba(79,195,247,0.12);
+  color: var(--sky);
+  border: 1px solid rgba(79,195,247,0.22);
+  margin-top: 2px;
+}
+
+</style>
+</head>
+<body>
+
+  <!-- PWA Install Banner -->
+  <div class="pwa-install-banner" id="pwaInstallBanner" hidden aria-live="polite">
+    <div class="pwa-install-banner__icon" aria-hidden="true">📲</div>
+    <div class="pwa-install-banner__text">
+      <strong>Install YLP Tool</strong>
+      <span>Works offline · No app store needed</span>
+    </div>
+    <button class="btn btn--primary btn--xs" id="pwaInstallBtn" aria-label="Install app">Install</button>
+    <button class="pwa-install-banner__dismiss" id="pwaInstallDismiss" aria-label="Dismiss install prompt">✕</button>
+  </div>
+
+  <!-- Offline Indicator -->
+  <div class="offline-bar" id="offlineBar" hidden role="status" aria-live="polite">
+    <span>📶 Offline — app works from cache</span>
+  </div>
+
+  <!-- SW Update Bar -->
+  <div class="sw-update-bar" id="swUpdateBar" hidden role="status">
+    <span>🔄 Update available</span>
+    <button class="btn btn--xs btn--outline" id="swUpdateBtn">Reload</button>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       TOP APP BAR
+  ═══════════════════════════════════════════════ -->
+  <header class="app-bar" id="appBar">
+    <div class="app-bar__left">
+      <div class="app-bar__logo">
+        <span class="logo-badge">KPI</span>
+        <div class="app-bar__title-group">
+          <h1 class="app-bar__title">Partner KPI Communication</h1>
+          <span class="app-bar__subtitle">CTG South Area · 2026</span>
+        </div>
+      </div>
+    </div>
+    <div class="app-bar__right">
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle dark/light mode" title="Toggle theme">
+        <span class="icon-btn__icon" id="themeIcon">🌙</span>
+      </button>
+      <div class="sync-dot" id="syncDot" title="Data loaded"></div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════
+       MAIN SCROLL CONTAINER
+  ═══════════════════════════════════════════════ -->
+  <main class="main-scroll" id="mainScroll">
+
+    <!-- ─── SECTION 1: UPLOAD ─── -->
+    <section class="section section--upload" id="sectionUpload">
+      <div class="glass-card upload-zone" id="uploadZone" role="button" tabindex="0" aria-label="Upload Excel file">
+        <input type="file" id="fileInput" accept=".xlsx,.xls" class="file-input-hidden" aria-hidden="true" />
+        <div class="upload-zone__icon" aria-hidden="true">📊</div>
+        <div class="upload-zone__text">
+          <span class="upload-zone__primary">Upload Excel File</span>
+          <span class="upload-zone__secondary">YLP_2026_Partner_WhatsApp_Messages.xlsx</span>
+        </div>
+        <button class="btn btn--outline btn--sm" id="browseBtn" aria-label="Browse for Excel file">
+          Browse
+        </button>
+      </div>
+
+      <!-- Loaded file indicator (hidden until file loaded) -->
+      <div class="file-loaded-bar glass-card" id="fileLoadedBar" hidden>
+        <span class="file-loaded-bar__icon">✅</span>
+        <div class="file-loaded-bar__info">
+          <span class="file-loaded-bar__name" id="loadedFileName">—</span>
+          <span class="file-loaded-bar__meta" id="loadedFileMeta">— partners loaded</span>
+        </div>
+        <button class="btn btn--ghost btn--xs" id="clearFileBtn" aria-label="Remove loaded file">✕</button>
+      </div>
+    </section>
+
+    <!-- ─── SECTION 1B: TSA LOCATION FILTER ─── -->
+    <section class="section section--tsa-filter" id="sectionTsaFilter" hidden>
+      <div class="glass-card" style="padding: 14px 16px;">
+        <div class="tsa-filter-section">
+          <div class="tsa-filter-label">
+            <span aria-hidden="true">📍</span> TSA Location Filter
+          </div>
+          <div class="tsa-filter-dropdown-wrap">
+            <select class="tsa-filter-select" id="tsaChipsContainer" aria-label="Filter by TSA location">
+              <!-- options injected by app.js -->
+            </select>
+            <span class="tsa-dropdown-arrow" aria-hidden="true">▼</span>
+          </div>
+          <div class="tsa-filter-meta" id="tsaFilterMeta" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── SECTION 1C: ROUTE/SEC FILTER ─── -->
+    <section class="section section--route-filter" id="sectionRouteFilter" hidden>
+      <div class="glass-card" style="padding: 14px 16px;">
+        <div class="tsa-filter-section">
+          <div class="tsa-filter-label">
+            <span aria-hidden="true">🗺️</span> Route / Section Filter
+          </div>
+          <div class="tsa-filter-dropdown-wrap">
+            <select class="tsa-filter-select" id="routeFilterSelect" aria-label="Filter by Route/Section">
+              <!-- options injected by app.js -->
+            </select>
+            <span class="tsa-dropdown-arrow" aria-hidden="true">▼</span>
+          </div>
+          <div class="tsa-filter-meta" id="routeFilterMeta" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── SECTION 2: STATISTICS DASHBOARD ─── -->
+    <section class="section section--stats" id="sectionStats">
+      <div class="section__header">
+        <h2 class="section__title">Overview</h2>
+        <span class="section__badge" id="statsBadge">Jan–Jun '26</span>
+      </div>
+
+      <div class="stats-grid">
+        <div class="glass-card stat-card stat-card--accent" id="statTotal">
+          <span class="stat-card__label">Total Partners</span>
+          <span class="stat-card__value" id="valTotal">—</span>
+          <span class="stat-card__sub" id="subTotal">CTG South Area</span>
+        </div>
+
+        <div class="glass-card stat-card" id="statSent">
+          <span class="stat-card__label">Messages Sent</span>
+          <span class="stat-card__value" id="valSent">0</span>
+          <div class="stat-card__progress">
+            <div class="progress-bar" id="progressSent" style="width:0%"></div>
+          </div>
+        </div>
+
+        <div class="glass-card stat-card" id="statPending">
+          <span class="stat-card__label">Remaining</span>
+          <span class="stat-card__value stat-card__value--warn" id="valPending">—</span>
+          <span class="stat-card__sub" id="subPending">remaining</span>
+        </div>
+
+        <div class="glass-card stat-card" id="statSkipped">
+          <span class="stat-card__label">Skipped</span>
+          <span class="stat-card__value stat-card__value--mono" id="valSkipped">0</span>
+          <span class="stat-card__sub" id="subSkipped">bypassed</span>
+        </div>
+
+        <div class="glass-card stat-card stat-card--accent" id="statCompleted">
+          <span class="stat-card__label">Completed</span>
+          <span class="stat-card__value stat-card__value--gold" id="valCompleted">0%</span>
+          <div class="stat-card__progress">
+            <div class="progress-bar progress-bar--gold" id="progressCompleted" style="width:0%"></div>
+          </div>
+        </div>
+
+        <div class="glass-card stat-card" id="statAvgPts">
+          <span class="stat-card__label">Avg Points</span>
+          <span class="stat-card__value stat-card__value--mono" id="valAvgPts">—</span>
+          <span class="stat-card__sub">per partner</span>
+        </div>
+
+        <div class="glass-card stat-card" id="statTopPts">
+          <span class="stat-card__label">Top Points</span>
+          <span class="stat-card__value stat-card__value--mono stat-card__value--gold" id="valTopPts">—</span>
+          <span class="stat-card__sub stat-card__sub--overflow" id="subTopPts">—</span>
+        </div>
+
+        <div class="glass-card stat-card" id="statSession">
+          <span class="stat-card__label">Session</span>
+          <span class="stat-card__value stat-card__value--mono stat-card__value--sm" id="valSession">—</span>
+          <span class="stat-card__sub" id="subSession">last active</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── SECTION 3: SEARCH BAR ─── -->
+    <section class="section section--search" id="sectionSearch">
+      <div class="search-wrapper glass-card">
+        <span class="search-wrapper__icon" aria-hidden="true">🔍</span>
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search partner name or mobile…"
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Search partners"
+        />
+        <button class="btn btn--ghost btn--xs search-clear" id="searchClear" aria-label="Clear search" hidden>✕</button>
+      </div>
+      <div class="search-results-meta" id="searchMeta" aria-live="polite"></div>
+    </section>
+
+    <!-- ─── SECTION 4: PARTNER CARD ─── -->
+    <section class="section section--card" id="sectionCard">
+
+      <!-- Empty state (shown when no data loaded) -->
+      <div class="empty-state glass-card" id="emptyState">
+        <div class="empty-state__icon" aria-hidden="true">📂</div>
+        <p class="empty-state__text">Upload an Excel file to begin</p>
+        <p class="empty-state__sub">Partners will appear here one by one</p>
+      </div>
+
+      <!-- Active partner card (hidden until data loaded) -->
+      <div class="partner-card glass-card" id="partnerCard" hidden>
+
+        <!-- Card header: index chip + status badge -->
+        <div class="partner-card__header">
+          <div class="partner-card__index">
+            <span class="index-chip" id="cardIndex">#1</span>
+            <span class="index-of" id="cardIndexOf">of —</span>
+          </div>
+          <div class="partner-card__status-row">
+            <span class="status-badge" id="cardStatus" data-status="pending">Pending</span>
+          </div>
+        </div>
+
+        <!-- Outlet name + points -->
+        <div class="partner-card__identity">
+          <div style="flex:1; min-width:0;">
+            <h3 class="partner-card__name" id="cardName">Partner Name</h3>
+            <span class="partner-card__location-badge" id="cardLocation" hidden>
+              <span aria-hidden="true">📍</span>
+              <span id="cardLocationText">—</span>
+            </span>
+          </div>
+          <div class="partner-card__points-pill">
+            <span class="points-star" aria-hidden="true">⭐</span>
+            <span class="points-value" id="cardPoints">0</span>
+            <span class="points-label">pts</span>
+          </div>
+        </div>
+
+        <!-- Mobile number row -->
+        <div class="partner-card__contact">
+          <span class="contact-icon" aria-hidden="true">📱</span>
+          <span class="contact-number" id="cardMobile">—</span>
+          <button class="btn btn--ghost btn--xs copy-btn" id="copyMobileBtn" aria-label="Copy mobile number">
+            Copy
+          </button>
+        </div>
+
+        <!-- SMS message preview -->
+        <div class="partner-card__message-block">
+          <div class="message-block__header">
+            <span class="message-block__label">
+              <span aria-hidden="true">📩</span> SMS Message
+            </span>
+            <button class="btn btn--ghost btn--xs" id="copyMsgBtn" aria-label="Copy message text">
+              Copy Text
+            </button>
+          </div>
+          <div class="message-block__body glass-inset" id="cardMessage" lang="bn" dir="ltr">
+            —
+          </div>
+        </div>
+
+        <!-- Card footer: timestamp -->
+        <div class="partner-card__footer">
+          <span class="card-timestamp" id="cardTimestamp">Not yet sent</span>
+        </div>
+      </div>
+
+      <!-- No results state (shown on failed search) -->
+      <div class="no-results glass-card" id="noResults" hidden>
+        <div class="no-results__icon" aria-hidden="true">🔎</div>
+        <p class="no-results__text">No partners match</p>
+        <button class="btn btn--ghost btn--sm" id="clearSearchBtn2">Clear search</button>
+      </div>
+
+    </section>
+
+    <!-- ─── SECTION 5: ACTION BUTTONS ─── -->
+    <section class="section section--actions" id="sectionActions">
+
+      <!-- Row 1: Primary action — Send SMS -->
+      <button class="btn btn--primary btn--lg action-btn action-btn--full" id="sendSmsBtn" disabled aria-label="Send SMS message to current partner">
+        <span class="btn__icon" aria-hidden="true">📩</span>
+        <span class="btn__text">Send SMS</span>
+        <span class="btn__sub" id="sendBtnSub">Load data first</span>
+      </button>
+
+      <!-- Row 2: Navigation — Prev / Skip / Next -->
+      <div class="actions-grid actions-grid--three">
+
+        <button class="btn btn--ghost btn--lg action-btn" id="prevBtn" disabled aria-label="Go to previous partner">
+          <span class="btn__icon" aria-hidden="true">⏮</span>
+          <span class="btn__text">Prev</span>
+          <span class="btn__sub" id="prevBtnSub">—</span>
+        </button>
+
+        <button class="btn btn--outline btn--lg action-btn" id="skipBtn" disabled aria-label="Skip current partner">
+          <span class="btn__icon" aria-hidden="true">⏭</span>
+          <span class="btn__text">Skip</span>
+          <span class="btn__sub" id="skipBtnSub">—</span>
+        </button>
+
+        <button class="btn btn--secondary btn--lg action-btn" id="nextBtn" disabled aria-label="Go to next partner">
+          <span class="btn__icon" aria-hidden="true">▶</span>
+          <span class="btn__text">Next</span>
+          <span class="btn__sub" id="nextBtnSub">— remaining</span>
+        </button>
+
+      </div>
+
+      <!-- Export report -->
+      <button class="btn btn--outline btn--md export-btn" id="exportBtn" disabled aria-label="Export dispatch report as Excel">
+        <span class="btn__icon" aria-hidden="true">📥</span>
+        <span class="btn__text">Export Report</span>
+        <span class="btn__badge" id="exportBadge">0 sent</span>
+      </button>
+
+    </section>
+
+    <!-- ─── SECTION 6: MINI PARTNER LIST (filtered results) ─── -->
+    <section class="section section--list" id="sectionList" hidden>
+      <div class="section__header">
+        <h2 class="section__title">Search Results</h2>
+        <span class="section__badge" id="listCount">0</span>
+      </div>
+      <div class="partner-list" id="partnerList" role="list" aria-label="Filtered partners">
+        <!-- Partner list items injected by app.js -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════════
+       BOTTOM NAV (mobile tab bar)
+  ═══════════════════════════════════════════════ -->
+  <nav class="bottom-nav glass-card" id="bottomNav" role="navigation" aria-label="Main navigation">
+    <button class="nav-tab nav-tab--active" data-tab="dispatch" aria-label="Dispatch view" aria-current="page">
+      <span class="nav-tab__icon" aria-hidden="true">📤</span>
+      <span class="nav-tab__label">Dispatch</span>
+    </button>
+    <button class="nav-tab" data-tab="stats" aria-label="Statistics view">
+      <span class="nav-tab__icon" aria-hidden="true">📊</span>
+      <span class="nav-tab__label">Stats</span>
+    </button>
+    <button class="nav-tab" data-tab="list" aria-label="Partners list">
+      <span class="nav-tab__icon" aria-hidden="true">👥</span>
+      <span class="nav-tab__label">Partners</span>
+    </button>
+    <button class="nav-tab" data-tab="report" aria-label="Report view">
+      <span class="nav-tab__icon" aria-hidden="true">📋</span>
+      <span class="nav-tab__label">Report</span>
+    </button>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════
+       TOAST NOTIFICATION
+  ═══════════════════════════════════════════════ -->
+  <div class="toast-container" id="toastContainer" aria-live="assertive" role="status"></div>
+
+  <!-- ═══════════════════════════════════════════════
+       CONFIRM MODAL (generic)
+  ═══════════════════════════════════════════════ -->
+  <div class="modal-overlay" id="modalOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal glass-card">
+      <h3 class="modal__title" id="modalTitle">Confirm</h3>
+      <p class="modal__body" id="modalBody">Are you sure?</p>
+      <div class="modal__actions">
+        <button class="btn btn--ghost btn--md" id="modalCancel">Cancel</button>
+        <button class="btn btn--primary btn--md" id="modalConfirm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       SCRIPTS
+  ═══════════════════════════════════════════════ -->
+  <!-- SheetJS for Excel parsing -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+  <!-- App modules (order matters) -->
+  <script>
+/**
+ * storage.js — YLP Partner Tool · Session Storage Module
+ *
+ * Responsibilities:
+ *  - Persist session state across page reloads via localStorage
+ *  - Store: partner list, current index, sent indices + timestamps
+ *  - Expose simple CRUD interface: save(), load(), clear()
+ *  - Track per-partner send timestamps for report/card display
+ *  - Handle storage quota exceeded gracefully
+ *
+ * Storage schema (localStorage keys):
+ *
+ *  'ylp-session'  → JSON {
+ *    version:      number,         // schema version for migration
+ *    fileName:     string,
+ *    savedAt:      ISO string,
+ *    partners:     Partner[],      // full partner array
+ *    currentIndex: number,
+ *    sentArray:    number[],       // Set serialized as sorted array
+ *    sentTimes:    { [idx]: ISO }, // send timestamp per partner index
+ *    skippedArray: number[],       // Set of skipped partner indices
+ *    skippedTimes: { [idx]: ISO }, // skip timestamp per partner index
+ *  }
+ *
+ * Note: partners with large message strings can exceed 5MB limit.
+ * We compress messages by storing them separately and only keeping
+ * slim records in the primary store, falling back to full if needed.
+ */
+
+const StorageModule = (() => {
+
+  const STORAGE_KEY = 'ylp-session';
+  const SCHEMA_VER  = 2;
+  const MAX_BYTES   = 4.5 * 1024 * 1024; // 4.5 MB safe limit
+
+  /* ── Internal cache (mirrors what's in localStorage) ── */
+  let _cache = null;
+
+  /* ══════════════════════════════════════════════
+     PUBLIC: save
+     Persists entire app state to localStorage
+  ══════════════════════════════════════════════ */
+  function save(appState) {
+    const { partners, currentIndex, sentSet, skippedSet, fileName } = appState;
+
+    const payload = {
+      version:      SCHEMA_VER,
+      fileName:     fileName || 'unknown',
+      savedAt:      new Date().toISOString(),
+      partners,
+      currentIndex: currentIndex || 0,
+      sentArray:    [...sentSet].sort((a, b) => a - b),
+      sentTimes:    _cache?.sentTimes || {},
+      skippedArray: [...(skippedSet || [])].sort((a, b) => a - b),
+      skippedTimes: _cache?.skippedTimes || {},
+    };
+
+    _writeStorage(payload);
+  }
+
+  /* ══════════════════════════════════════════════
+     PUBLIC: load
+     Returns parsed session or null
+  ══════════════════════════════════════════════ */
+  function load() {
+    if (_cache) return _cache;
+
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+
+      const parsed = JSON.parse(raw);
+
+      // Schema migration hook (future-proofing)
+      const migrated = _migrate(parsed);
+      _cache = migrated;
+      return migrated;
+    } catch (err) {
+      console.warn('[Storage] Load failed:', err.message);
+      return null;
+    }
+  }
+
+  /* ══════════════════════════════════════════════
+     PUBLIC: clear
+     Wipes session from localStorage and cache
+  ══════════════════════════════════════════════ */
+  function clear() {
+    _cache = null;
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+      console.log('[Storage] Session cleared');
+    } catch (err) {
+      console.warn('[Storage] Clear failed:', err.message);
+    }
+  }
+
+  /* ══════════════════════════════════════════════
+     PUBLIC: markSent
+     Records a partner index as sent with current timestamp
+  ══════════════════════════════════════════════ */
+  function markSent(partnerIndex) {
+    if (!_cache) return;
+
+    if (!_cache.sentTimes) _cache.sentTimes = {};
+    _cache.sentTimes[partnerIndex] = new Date().toISOString();
+
+    // Add to sentArray if not present (O(1) Set check)
+    const sentSet = new Set(_cache.sentArray);
+    if (!sentSet.has(partnerIndex)) {
+      _cache.sentArray.push(partnerIndex);
+    }
+
+    _writeStorage(_cache);
+  }
+
+  /* ══════════════════════════════════════════════
+     PUBLIC: markSkipped
+     Records a partner index as skipped with current timestamp
+  ══════════════════════════════════════════════ */
+  function markSkipped(partnerIndex) {
+    if (!_cache) return;
+
+    if (!_cache.skippedTimes) _cache.skippedTimes = {};
+    _cache.skippedTimes[partnerIndex] = new Date().toISOString();
+
+    if (!_cache.skippedArray) _cache.skippedArray = [];
+    const skippedSet = new Set(_cache.skippedArray);
+    if (!skippedSet.has(partnerIndex)) {
+      _cache.skippedArray.push(partnerIndex);
+    }
+
+    _writeStorage(_cache);
+  }
+
+  /* ══════════════════════════════════════════════
+     PUBLIC: getSkippedTime
+     Returns formatted skip time for a partner index, or null
+  ══════════════════════════════════════════════ */
+  function getSkippedTime(partnerIndex) {
+    if (!_cache?.skippedTimes) return null;
+    const iso = _cache.skippedTimes[partnerIndex];
+    if (!iso) return null;
+    return _formatFullDateTime(iso);
+  }
+
+  /* ── Format ISO timestamp → "21 Jul 2026, 03:45 PM" ── */
+  function _formatFullDateTime(iso) {
+    try {
+      const d = new Date(iso);
+      return d.toLocaleString('en-BD', {
+        day:    '2-digit',
+        month:  'short',
+        year:   'numeric',
+        hour:   '2-digit',
+        minute: '2-digit',
+        hour12: true,
+      });
+    } catch { return iso; }
+  }
+
+  /* ══════════════════════════════════════════════
+     PUBLIC: getSentTime
+     Returns formatted send time for a partner index, or null
+  ══════════════════════════════════════════════ */
+  function getSentTime(partnerIndex) {
+    if (!_cache?.sentTimes) return null;
+    const iso = _cache.sentTimes[partnerIndex];
+    if (!iso) return null;
+    return _formatFullDateTime(iso);
+  }
+
+  /* ══════════════════════════════════════════════
+     PUBLIC: updateIndex
+     Saves just the current partner index (lightweight — skips partner array rewrite)
+  ══════════════════════════════════════════════ */
+  function updateIndex(index) {
+    if (!_cache) return;
+    _cache.currentIndex = index;
+    // Lightweight: only rewrite metadata, not the full partners array
+    _writeLightweight({ currentIndex: index });
+  }
+
+  /* ══════════════════════════════════════════════
+     PUBLIC: updateFileName
+     Stores the loaded file name
+  ══════════════════════════════════════════════ */
+  function updateFileName(name) {
+    if (!_cache) return;
+    _cache.fileName = name;
+  }
+
+  /* ── Lightweight partial update (index / fileName only) ── */
+  function _writeLightweight(patch) {
+    if (!_cache) return;
+    Object.assign(_cache, patch);
+    _writeStorage(_cache);
+  }
+
+  /* ══════════════════════════════════════════════
+     PUBLIC: getStats
+     Returns summary stats from stored session
+  ══════════════════════════════════════════════ */
+  function getStats() {
+    const session = load();
+    if (!session) return null;
+
+    return {
+      totalPartners: session.partners?.length || 0,
+      totalSent:     session.sentArray?.length || 0,
+      lastSaved:     session.savedAt,
+      fileName:      session.fileName,
+    };
+  }
+
+  /* ══════════════════════════════════════════════
+     INTERNAL: write to localStorage with size check
+  ══════════════════════════════════════════════ */
+  function _writeStorage(payload) {
+    try {
+      const json = JSON.stringify(payload);
+
+      // Size guard
+      if (json.length > MAX_BYTES) {
+        console.warn('[Storage] Session payload too large; storing slim version');
+        const slim = _makeSlim(payload);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(slim));
+      } else {
+        localStorage.setItem(STORAGE_KEY, json);
+      }
+
+      _cache = payload;
+    } catch (err) {
+      if (err.name === 'QuotaExceededError') {
+        console.warn('[Storage] Quota exceeded. Trying slim version…');
+        try {
+          const slim = _makeSlim(payload);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(slim));
+          _cache = payload;
+        } catch {
+          console.error('[Storage] Could not persist session. Storage full.');
+        }
+      } else {
+        console.warn('[Storage] Write failed:', err.message);
+      }
+    }
+  }
+
+  /* ── Slim payload: strip message text to save space ── */
+  function _makeSlim(payload) {
+    return {
+      ...payload,
+      partners: payload.partners.map(p => ({
+        name:    p.name,
+        mobile:  p.mobile,
+        points:  p.points,
+        rowNum:  p.rowNum,
+        // message omitted — can be re-loaded from Excel next session
+        message: p.message?.slice(0, 100) + (p.message?.length > 100 ? '…' : ''),
+      })),
+    };
+  }
+
+  /* ── Schema migration ───────────────────────── */
+  function _migrate(data) {
+    if (!data) return data;
+
+    // v0 → v1: ensure sentTimes exists
+    if (!data.version || data.version < 1) {
+      data.sentTimes = data.sentTimes || {};
+      data.version   = 1;
+    }
+
+    // v1 → v2: add skipped tracking fields
+    if (data.version < 2) {
+      data.skippedArray = data.skippedArray || [];
+      data.skippedTimes = data.skippedTimes || {};
+      data.version      = 2;
+    }
+
+    return data;
+  }
+
+  /* ══════════════════════════════════════════════
+     PUBLIC: exportDebugSnapshot
+     Returns a plain-text debug snapshot (for troubleshooting)
+  ══════════════════════════════════════════════ */
+  function exportDebugSnapshot() {
+    const session = load();
+    if (!session) return 'No session stored';
+
+    return [
+      `=== YLP Storage Debug Snapshot ===`,
+      `File:    ${session.fileName}`,
+      `Saved:   ${session.savedAt}`,
+      `Version: ${session.version}`,
+      `Partners: ${session.partners?.length}`,
+      `Sent:     ${session.sentArray?.length} → [${session.sentArray?.join(', ')}]`,
+      `Current:  ${session.currentIndex}`,
+      ``,
+      `Sent timestamps:`,
+      ...Object.entries(session.sentTimes || {}).map(
+        ([idx, time]) => `  Partner #${idx}: ${time}`
+      ),
+    ].join('\n');
+  }
+
+  /* ── PUBLIC API ─────────────────────────────── */
+  return {
+    save,
+    load,
+    clear,
+    markSent,
+    getSentTime,
+    markSkipped,
+    getSkippedTime,
+    updateIndex,
+    updateFileName,
+    getStats,
+    exportDebugSnapshot,
+  };
+
+})();
+
+  </script>
+  <script>
+/**
+ * excel.js — YLP Partner Tool · Excel Parsing Module
+ *
+ * Responsibilities:
+ *  - Parse uploaded .xlsx / .xls files using SheetJS (XLSX global)
+ *  - Validate required columns: Outlet Name, Mobile Number, Earned Points, WhatsApp Message
+ *  - Normalize and return structured partner array
+ *  - Expose ExcelModule.parseFile(file) → Promise<Partner[]>
+ *
+ * Expected Excel schema (sheet: "WhatsApp Messages"):
+ *  Column A: Outlet Name       (string)
+ *  Column B: Mobile Number     (number / string)
+ *  Column C: Earned Points     (number)
+ *  Column D: WhatsApp Message  (string, Bengali text)
+ *
+ * Partner object shape:
+ *  {
+ *    name:    string,   // Outlet Name
+ *    mobile:  string,   // Mobile Number (normalized, no leading zeros stripped)
+ *    points:  number,   // Earned Points
+ *    message: string,   // WhatsApp Message (full Bengali text)
+ *    rowNum:  number,   // 1-based row number in Excel (for debug)
+ *  }
+ */
+
+const ExcelModule = (() => {
+
+  /* ── COLUMN MAPPING ─────────────────────────────
+     These are the exact header strings from the file.
+     Matching is case-insensitive and trimmed.
+  ─────────────────────────────────────────────── */
+  const COLUMN_MAP = {
+    name:        ['outlet_name', 'outlet name', 'outlet'],
+    mobile:      ['contact_number', 'contact number', 'mobile number', 'mobile no', 'phone', 'phone number'],
+    points:      ["total earned\npoints for jan to june'26", 'total earned points', 'earned points', 'points'],
+    message:     ['whatsapp message'],
+    location:    ['tsa location', 'tsa_location', 'location'],
+    route:       ['route/sec', 'route_sec', 'route sec', 'route'],
+    prismId:     ['prism id', 'prism_id'],
+    subchannel:  ['subchannel', 'sub channel', 'sub_channel'],
+    ownerName:   ['owner_name', 'owner name'],
+    // Optional short-form message used ONLY for the SMS channel
+    smsMessage:  ['sms message', 'sms text', 'short message', 'sms'],
+  };
+
+  /* ── REQUIRED COLUMNS ───────────────────────── */
+  const REQUIRED_FIELDS = ['name', 'mobile', 'message'];
+
+  /* ══════════════════════════════════════════════
+     PUBLIC: parseFile
+     Accepts a File object, returns Promise<Partner[]>
+  ══════════════════════════════════════════════ */
+  function parseFile(file) {
+    return new Promise((resolve, reject) => {
+      if (!file) {
+        return reject(new Error('No file provided'));
+      }
+
+      const ext = file.name.split('.').pop().toLowerCase();
+      if (!['xlsx', 'xls'].includes(ext)) {
+        return reject(new Error(`Unsupported file type: .${ext}. Please upload an .xlsx or .xls file.`));
+      }
+
+      const reader = new FileReader();
+
+      reader.onload = (e) => {
+        try {
+          const data = new Uint8Array(e.target.result);
+          const partners = _parseWorkbook(data, file.name);
+          resolve(partners);
+        } catch (err) {
+          reject(err);
+        }
+      };
+
+      reader.onerror = () => reject(new Error('Failed to read file'));
+      reader.readAsArrayBuffer(file);
+    });
+  }
+
+  /* ══════════════════════════════════════════════
+     INTERNAL: parse with SheetJS
+  ══════════════════════════════════════════════ */
+  function _parseWorkbook(data, fileName) {
+    // Guard: SheetJS must be loaded
+    if (typeof XLSX === 'undefined') {
+      throw new Error('SheetJS library not loaded. Check your CDN import.');
+    }
+
+    const workbook = XLSX.read(data, {
+      type:       'array',
+      cellDates:  true,
+      cellNF:     false,
+      cellText:   false,
+    });
+
+    if (!workbook.SheetNames.length) {
+      throw new Error('Workbook contains no sheets');
+    }
+
+    // Try to find target sheet; fall back to first sheet
+    const targetSheet = _findSheet(workbook, ['master data', 'whatsapp messages', 'messages', 'partner', 'ctg']);
+    const sheet = workbook.Sheets[targetSheet];
+
+    if (!sheet) {
+      throw new Error(`Sheet not found. Available sheets: ${workbook.SheetNames.join(', ')}`);
+    }
+
+    // Convert to array of arrays
+    const rawRows = XLSX.utils.sheet_to_json(sheet, {
+      header:     1,       // Array of arrays
+      defval:     '',      // Empty cells → ''
+      blankrows:  false,   // Skip blank rows
+    });
+
+    if (!rawRows.length) {
+      throw new Error('Sheet is empty');
+    }
+
+    // Find header row (usually row 0, but can be offset)
+    const { headerIndex, columnMap } = _detectHeaders(rawRows);
+
+    if (headerIndex === -1) {
+      throw new Error(
+        `Could not find required headers. Expected: ${REQUIRED_FIELDS.join(', ')}. ` +
+        `First row was: ${rawRows[0]?.join(', ')}`
+      );
+    }
+
+    // Parse data rows
+    const partners = [];
+    const dataRows = rawRows.slice(headerIndex + 1);
+
+    dataRows.forEach((row, i) => {
+      const rowNum = headerIndex + 2 + i; // 1-based Excel row
+      const partner = _parseRow(row, columnMap, rowNum);
+      if (partner) partners.push(partner);
+    });
+
+    if (partners.length === 0) {
+      throw new Error('No valid partner rows found after the header row');
+    }
+
+    console.log(`[Excel] Parsed ${partners.length} partners from "${targetSheet}" in "${fileName}"`);
+    return partners;
+  }
+
+  /* ── Find the right sheet ───────────────────── */
+  function _findSheet(workbook, keywords) {
+    for (const name of workbook.SheetNames) {
+      const lower = name.toLowerCase().trim();
+      if (keywords.some(k => lower.includes(k))) return name;
+    }
+    return workbook.SheetNames[0]; // Default: first sheet
+  }
+
+  /* ── Detect header row & build column index map ─ */
+  function _detectHeaders(rows) {
+    for (let rowIdx = 0; rowIdx < Math.min(rows.length, 5); rowIdx++) {
+      const row = rows[rowIdx];
+      const map = _buildColumnMap(row);
+
+      const foundFields = REQUIRED_FIELDS.filter(f => f in map);
+      if (foundFields.length >= 2) {  // At least 2 of 3 required columns
+        return { headerIndex: rowIdx, columnMap: map };
+      }
+    }
+    return { headerIndex: -1, columnMap: {} };
+  }
+
+  function _buildColumnMap(headerRow) {
+    const map = {};
+    headerRow.forEach((cell, colIdx) => {
+      const key = String(cell).toLowerCase().trim();
+      for (const [field, aliases] of Object.entries(COLUMN_MAP)) {
+        if (aliases.some(alias => key === alias || key.includes(alias))) {
+          if (!(field in map)) map[field] = colIdx;
+        }
+      }
+    });
+    return map;
+  }
+
+  /* ── Parse a single data row ────────────────── */
+  function _parseRow(row, columnMap, rowNum) {
+    // Extract values using column map
+    const raw = {
+      name:        _getCell(row, columnMap.name),
+      mobile:      _getCell(row, columnMap.mobile),
+      points:      _getCell(row, columnMap.points),
+      message:     _getCell(row, columnMap.message),
+      smsMessage:  _getCell(row, columnMap.smsMessage),
+      location:    _getCell(row, columnMap.location),
+      route:       _getCell(row, columnMap.route),
+      prismId:     _getCell(row, columnMap.prismId),
+      subchannel:  _getCell(row, columnMap.subchannel),
+      ownerName:   _getCell(row, columnMap.ownerName),
+    };
+
+    // Skip empty rows
+    if (!raw.name && !raw.mobile) return null;
+
+    // Validate & normalize
+    const name       = String(raw.name).trim();
+    const mobile     = _normalizeMobile(raw.mobile);
+    const points     = _normalizePoints(raw.points);
+    const message    = String(raw.message || '').trim();
+    const smsMessage = String(raw.smsMessage || '').trim();
+    const location   = String(raw.location || '').trim();
+    const route      = String(raw.route || '').trim();
+    const prismId    = String(raw.prismId || '').trim();
+    const subchannel = String(raw.subchannel || '').trim();
+    const ownerName  = String(raw.ownerName || '').trim();
+
+    // Skip rows with insufficient data
+    if (!name || !mobile) {
+      console.warn(`[Excel] Row ${rowNum}: Skipped — missing name or mobile (name="${name}", mobile="${mobile}")`);
+      return null;
+    }
+
+    return { name, mobile, points, message, smsMessage, location, route, prismId, subchannel, ownerName, rowNum };
+  }
+
+  /* ── Cell extraction ────────────────────────── */
+  function _getCell(row, colIdx) {
+    if (colIdx === undefined || colIdx === null) return '';
+    return row[colIdx] ?? '';
+  }
+
+  /* ── Normalize mobile number ────────────────── */
+  function _normalizeMobile(val) {
+    if (val === undefined || val === null || val === '') return '';
+    let s = String(val).replace(/\s+/g, '').replace(/[^0-9+]/g, '');
+
+    // Handle numbers stored as floats (e.g. 1820424252.0)
+    s = s.replace(/\.0+$/, '');
+
+    // Strip leading +880 or 880 → keep 10-digit BD number
+    if (s.startsWith('+880')) s = s.slice(4);
+    else if (s.startsWith('880') && s.length > 11) s = s.slice(3);
+
+    return s;
+  }
+
+  /* ── Normalize points ───────────────────────── */
+  function _normalizePoints(val) {
+    const n = parseInt(val, 10);
+    return isNaN(n) ? 0 : Math.max(0, n);
+  }
+
+  /* ══════════════════════════════════════════════
+     PUBLIC: exportTemplate
+     Generates a blank Excel template the user can fill
+  ══════════════════════════════════════════════ */
+  function exportTemplate() {
+    if (typeof XLSX === 'undefined') {
+      throw new Error('SheetJS not loaded');
+    }
+
+    const headers = ['Outlet Name', 'Mobile Number', 'Earned Points', 'WhatsApp Message', 'SMS Message'];
+    const sampleRow = [
+      'Sample Store',
+      '1820424252',
+      '925',
+      'প্রিয় পার্টনার Sample Store, আপনার পয়েন্ট: ⭐ 925',
+      "Sample Store, আপনার জানু-জুন'26 পয়েন্ট: 925। ধন্যবাদ - পার্টনার টিম",
+    ];
+
+    const ws = XLSX.utils.aoa_to_sheet([headers, sampleRow]);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'WhatsApp Messages');
+    XLSX.writeFile(wb, 'YLP_Partner_Template.xlsx');
+  }
+
+  /* ── PUBLIC API ─────────────────────────────── */
+  return {
+    parseFile,
+    exportTemplate,
+  };
+
+})();
+
+  </script>
+  <script>
+/**
+ * sms.js — YLP Partner Tool · SMS Dispatch Module
+ *
+ * Responsibilities:
+ *  - Build sms: deep links for Android native SMS app
+ *  - Prefill mobile number and full Bengali (Unicode) message body
+ *  - Support long Unicode SMS (UCS-2, multi-part)
+ *  - Track dispatch status (sent / skipped / failed / pending)
+ *  - Support bulk pre-check (validate all numbers before dispatch)
+ *  - Expose SmsModule.sendSms(partner, index, callbacks)
+ *
+ * Dispatch flow:
+ *  1. Validate partner (name, mobile, message)
+ *  2. Normalize mobile → local BD 10-digit form
+ *  3. Build sms: URI with ?body= (RFC 5724 / Android intent)
+ *  4. Navigate via window.location.href (opens SMS app)
+ *  5. Fire onSuccess callback after short delay
+ *
+ * Android SMS URI format:
+ *  sms:01XXXXXXXXX?body=<URI-encoded Bengali text>
+ *
+ * Note: Bengali uses UCS-2 encoding → 70 chars per SMS segment.
+ * Long messages are automatically split by the Android SMS app.
+ * Delivery confirmation is not available from the browser.
+ * "Sent" status = the deep link was successfully triggered.
+ */
+
+const SmsModule = (() => {
+
+  /* ── CONSTANTS ──────────────────────────────── */
+  const BD_COUNTRY_CODE = '880';
+  const SMS_BASE_URL    = 'sms:';
+  const WA_BASE_URL     = 'https://wa.me/';   // kept for optional WA fallback
+
+  /* ── Dispatch log (in-memory, per session) ───── */
+  const _dispatchLog = new Map();
+  // Map<partnerIndex, { status: 'sent'|'failed'|'pending', timestamp: ISO, method: 'whatsapp'|'sms' }>
+
+  /* ══════════════════════════════════════════════
+     PUBLIC: send
+     Opens WhatsApp with pre-filled message for given partner.
+
+     @param partner   { name, mobile, points, message }
+     @param index     number  — partner's position in state.partners[]
+     @param callbacks { onSuccess(index), onError(errorString) }
+  ══════════════════════════════════════════════ */
+  function send(partner, index, callbacks = {}) {
+    const { onSuccess, onError } = callbacks;
+
+    try {
+      _validate(partner, index);
+
+      const waUrl = buildWhatsAppUrl(partner);
+      console.log(`[SMS] Opening WhatsApp for ${partner.name} → ${waUrl}`);
+      _openLink(waUrl);
+
+      _logDispatch(index, 'sent', 'whatsapp');
+      if (typeof onSuccess === 'function') {
+        setTimeout(() => onSuccess(index), 800);
+      }
+
+    } catch (err) {
+      _logDispatch(index, 'failed', 'whatsapp');
+      console.error('[SMS] Dispatch error:', err.message);
+      if (typeof onError === 'function') onError(err.message);
+    }
+  }
+
+  /* ══════════════════════════════════════════════
+     PUBLIC: sendBoth
+     Attempts WhatsApp AND SMS for every partner.
+     - If the number has WhatsApp: message lands in both places.
+     - If the number does NOT have WhatsApp: the wa.me attempt
+       simply fails to deliver (WhatsApp shows an error, or on
+       numbers with no WhatsApp app installed at all it opens
+       WhatsApp Web instead) while the SMS still goes through.
+     There is no reliable client-side way to detect WhatsApp
+     registration in advance, so "try both, let each channel
+     succeed or fail on its own" is the practical approach.
+  ══════════════════════════════════════════════ */
+  function sendBoth(partner, index, callbacks = {}) {
+    const { onSuccess, onError } = callbacks;
+
+    try {
+      _validate(partner, index);
+
+      const mobile   = _normalizeMobile(partner.mobile);
+      const localNum = _toLocalBD(mobile);
+      const smsUri   = _buildSmsUri(localNum, partner);
+      const waUrl    = buildWhatsAppUrl(partner);
+
+      // Fire BOTH intents back-to-back in the SAME synchronous tick —
+      // no setTimeout between them. On mobile, the moment WhatsApp (or
+      // the SMS app) opens, this browser tab gets backgrounded, and
+      // background tabs get their JS timers throttled/suspended by the
+      // OS. A staggered "open WhatsApp, then wait 600ms, then open SMS"
+      // approach meant the delayed SMS step would frequently never run
+      // once WhatsApp had already stolen focus — that was the bug.
+      //
+      // SMS goes first via location.href (sms: is a non-navigating
+      // custom scheme, so the page itself is unaffected), immediately
+      // followed by WhatsApp in a new tab. Both intents reach the OS
+      // before either app has a chance to background this tab.
+      console.log(`[SMS] Opening SMS for ${partner.name} → ${localNum}`);
+      window.location.href = smsUri;
+
+      console.log(`[SMS] Opening WhatsApp for ${partner.name} → ${waUrl}`);
+      _openLink(waUrl);
+
+      _logDispatch(index, 'sent', 'whatsapp+sms');
+      if (typeof onSuccess === 'function') {
+        setTimeout(() => onSuccess(index), 1400);
+      }
+
+    } catch (err) {
+      _logDispatch(index, 'failed', 'whatsapp+sms');
+      console.error('[SMS] Dispatch error:', err.message);
+      if (typeof onError === 'function') onError(err.message);
+    }
+  }
+
+  /* ══════════════════════════════════════════════
+     PUBLIC: sendSms
+     Fallback: opens SMS app with pre-filled message.
+     Useful for phones without WhatsApp.
+  ══════════════════════════════════════════════ */
+  function sendSms(partner, index, callbacks = {}) {
+    const { onSuccess, onError } = callbacks;
+
+    try {
+      _validate(partner, index);
+
+      // Normalize to local BD number (01XXXXXXXXX, 11 digits)
+      const mobile    = _normalizeMobile(partner.mobile);
+      const localNum  = _toLocalBD(mobile);
+
+      // Build sms: URI — RFC 5724 / Android intent
+      // Bengali text is UCS-2; encodeURIComponent handles full Unicode correctly.
+      // The Android SMS app handles multi-part splitting automatically.
+      const smsUri = _buildSmsUri(localNum, partner);
+
+      console.log(`[SMS] Opening Android SMS for ${partner.name} → ${localNum}`);
+      window.location.href = smsUri;
+
+      // Log dispatch and fire callback after brief delay
+      // (delay allows SMS app to launch before JS continues)
+      _logDispatch(index, 'sent', 'sms');
+      if (typeof onSuccess === 'function') {
+        setTimeout(() => onSuccess(index), 800);
+      }
+
+    } catch (err) {
+      _logDispatch(index, 'failed', 'sms');
+      console.error('[SMS] Dispatch error:', err.message);
+      if (typeof onError === 'function') onError(err.message);
+    }
+  }
+
+  /* ══════════════════════════════════════════════
+     PUBLIC: buildSmsUrl
+     Returns the sms: URI without triggering it.
+     Useful for preview / debug.
+  ══════════════════════════════════════════════ */
+  function buildSmsUrl(partner) {
+    const mobile   = _normalizeMobile(partner.mobile);
+    const localNum = _toLocalBD(mobile);
+    return _buildSmsUri(localNum, partner);
+  }
+
+  /* ══════════════════════════════════════════════
+     PUBLIC: buildWhatsAppUrl
+     Returns the wa.me URL without opening it.
+     Kept as optional fallback / copy feature.
+  ══════════════════════════════════════════════ */
+  function buildWhatsAppUrl(partner) {
+    const mobile  = _normalizeMobile(partner.mobile);
+    const fullNum = _toInternational(mobile);
+    return `${WA_BASE_URL}${fullNum}?text=${encodeURIComponent(partner.message)}`;
+  }
+
+  /* ══════════════════════════════════════════════
+     PUBLIC: getSmsStats
+     Returns character/segment info for a message.
+     Bengali (UCS-2) = 70 chars/segment.
+  ══════════════════════════════════════════════ */
+  function getSmsStats(message) {
+    const len      = message.length;
+    const segSize  = 70;                   // UCS-2 segment size
+    const segments = Math.ceil(len / segSize) || 1;
+    return { charCount: len, segments, encoding: 'UCS-2 (Bengali)' };
+  }
+
+  /* ══════════════════════════════════════════════
+     PUBLIC: validateAll
+     Pre-checks all partners for invalid mobile numbers.
+     Returns array of { index, name, mobile, error }
+  ══════════════════════════════════════════════ */
+  function validateAll(partners) {
+    const errors = [];
+    partners.forEach((p, i) => {
+      try { _validate(p, i); }
+      catch (err) { errors.push({ index: i, name: p.name, mobile: p.mobile, error: err.message }); }
+    });
+    return errors;
+  }
+
+  /* ══════════════════════════════════════════════
+     PUBLIC: getDispatchLog
+     Returns copy of dispatch log (for report.js)
+  ══════════════════════════════════════════════ */
+  function getDispatchLog() {
+    return new Map(_dispatchLog);
+  }
+
+  /* ══════════════════════════════════════════════
+     PUBLIC: getStatus
+     Returns dispatch status for a partner index
+  ══════════════════════════════════════════════ */
+  function getStatus(index) {
+    return _dispatchLog.get(index) || { status: 'pending', timestamp: null, method: null };
+  }
+
+  /* ══════════════════════════════════════════════
+     INTERNAL: validate partner
+  ══════════════════════════════════════════════ */
+  function _validate(partner, index) {
+    if (!partner) throw new Error(`Partner #${index + 1} not found`);
+    if (!partner.name?.trim())    throw new Error(`Partner #${index + 1}: Missing name`);
+    if (!partner.mobile?.trim())  throw new Error(`Partner #${index + 1}: Missing mobile number`);
+    // SMS is the primary channel now, so accept either a dedicated
+    // "SMS" column value or a fallback WhatsApp message to derive it from.
+    if (!partner.smsMessage?.trim() && !partner.message?.trim()) {
+      throw new Error(`Partner #${index + 1}: Missing SMS message`);
+    }
+
+    const mobile = _normalizeMobile(partner.mobile);
+    if (mobile.length < 9 || mobile.length > 11) {
+      throw new Error(`Partner #${index + 1}: Invalid mobile number "${partner.mobile}"`);
+    }
+  }
+
+  /* ── Normalize BD mobile number ─────────────── */
+  function _normalizeMobile(val) {
+    let s = String(val || '').replace(/[^0-9]/g, '');
+
+    // Strip leading zeros
+    if (s.startsWith('0')) s = s.slice(1);
+
+    // Strip country code if present
+    if (s.startsWith('880') && s.length > 11) s = s.slice(3);
+    if (s.startsWith('88')  && s.length > 10) s = s.slice(2);
+
+    return s;
+  }
+
+  /* ── Build local BD number (01XXXXXXXXX, 11 digits) ── */
+  function _toLocalBD(normalizedMobile) {
+    // normalizedMobile is 10 digits (stripped leading 0 / country code)
+    // Android SMS wants the national format: 01XXXXXXXXX
+    if (normalizedMobile.startsWith('1') && normalizedMobile.length === 10) {
+      return `0${normalizedMobile}`;
+    }
+    return normalizedMobile; // already has leading 0 or is non-standard
+  }
+
+  /* ── Build international number (for wa.me) ─── */
+  function _toInternational(localMobile) {
+    // Result: 880XXXXXXXXXX (no + for wa.me)
+    return `${BD_COUNTRY_CODE}${localMobile}`;
+  }
+
+  /* ── Sanitize message for SMS channel only ──
+     Android's default Messages app (and most OEM SMS apps) silently
+     auto-upgrade a plain SMS into an MMS when the body:
+       - contains emoji / pictographs (⭐ ★ 🎉 etc.)
+       - contains "smart" typographic punctuation (’ ‘ " " – — …)
+       - runs long enough to need several concatenated segments
+         (this last one has NO user-facing toggle on many Samsung/
+         stock Messages builds — it's a hardcoded MMS threshold)
+     WhatsApp has no such restriction, so we only touch the SMS copy;
+     buildWhatsAppUrl() always uses the original, unmodified message.
+
+     Preferred source: partner.smsMessage (a short, purpose-written
+     template from the "SMS Message" column). If that's missing, we
+     fall back to sanitizing + hard-capping the WhatsApp message so
+     it still has the best chance of staying inside 1–2 SMS segments
+     (≈67 Bengali/Unicode chars per segment). ── */
+  const SMS_SAFE_MAX_CHARS = 134; // (unused — full messages are now sent uncapped; kept for reference)
+
+  function _sanitizeForSms(message) {
+    return String(message || '')
+      // Strip emoji / symbol / pictograph ranges (incl. ⭐ U+2B50, dingbats, etc.)
+      .replace(/[\u{1F000}-\u{1FFFF}\u{2190}-\u{2BFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, '')
+      // Normalize smart quotes/dashes to plain GSM-7-safe equivalents
+      .replace(/[\u2018\u2019\u201A\u201B]/g, "'")
+      .replace(/[\u201C\u201D\u201E\u201F]/g, '"')
+      .replace(/[\u2013\u2014]/g, '-')
+      .replace(/\u2026/g, '...')
+      // Collapse leftover double spaces / stray blank line from removed emoji
+      .replace(/[ \t]{2,}/g, ' ')
+      .replace(/\n[ \t]+/g, '\n')
+      .trim();
+  }
+
+  function _resolveSmsBody(partner) {
+    // Prefer the dedicated short SMS template from the Excel "SMS" column;
+    // fall back to a sanitized copy of the WhatsApp message otherwise.
+    const source = partner?.smsMessage?.trim()
+      ? partner.smsMessage
+      : partner?.message;
+
+    // Send the FULL message untouched (no length cap / truncation).
+    // Only strip emoji and smart punctuation so it stays a plain SMS
+    // instead of silently upgrading to MMS on some Android builds —
+    // the Android/iOS Messages app handles splitting a long message
+    // into multiple linked SMS segments automatically.
+    return _sanitizeForSms(source);
+  }
+
+  /* ── Build sms: URI with correct separator per platform ──
+     iOS Messages expects "&body=", Android expects "?body=".
+     Using the wrong one on iOS silently drops the prefilled text. ── */
+  const _isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent || '');
+
+  function _buildSmsUri(localNum, partnerOrMessage) {
+    const sep = _isIOS ? '&' : '?';
+    // Accept either a partner object (preferred, enables smsMessage
+    // fallback logic) or a raw string (legacy callers).
+    const cleanMessage = (partnerOrMessage && typeof partnerOrMessage === 'object')
+      ? _resolveSmsBody(partnerOrMessage)
+      : _sanitizeForSms(partnerOrMessage);
+    return `${SMS_BASE_URL}${localNum}${sep}body=${encodeURIComponent(cleanMessage)}`;
+  }
+
+  /* ── Open URL, detect popup block ───────────── */
+  function _openLink(url) {
+    const tab = window.open(url, '_blank', 'noopener,noreferrer');
+    return tab !== null;
+  }
+
+  /* ── Record to dispatch log ─────────────────── */
+  function _logDispatch(index, status, method) {
+    _dispatchLog.set(index, {
+      status,
+      method,
+      timestamp: new Date().toISOString(),
+    });
+  }
+
+  /* ── PUBLIC API ─────────────────────────────── */
+  function getSmsPreview(partner) {
+    return _resolveSmsBody(partner);
+  }
+
+  return {
+    send,
+    sendSms,
+    sendBoth,
+    buildSmsUrl,
+    buildWhatsAppUrl,
+    getSmsStats,
+    getSmsPreview,
+    validateAll,
+    getDispatchLog,
+    getStatus,
+  };
+
+})();
+
+  </script>
+  <script>
+/**
+ * report.js — YLP Partner Tool · Report Generation Module
+ *
+ * Responsibilities:
+ *  - Generate and download Excel dispatch report (.xlsx) using SheetJS
+ *  - Export columns: Partner Name | Mobile Number | Status | Date | Time
+ *  - Include Summary sheet with dispatch stats
+ *  - Expose ReportModule.exportExcel(partners, sentSet, skippedSet?)
+ *
+ * Sheet 1: "Dispatch Report"
+ *   Partner Name | Mobile Number | Status | Date | Time
+ *
+ * Sheet 2: "Summary"
+ *   Total, Sent, Remaining, Skipped, Completed %
+ *
+ * File name: YLP_Dispatch_Report_YYYY-MM-DD.xlsx
+ */
+
+const ReportModule = (() => {
+
+  /* ── Status labels ──────────────────────────── */
+  const STATUS = {
+    SENT:    'Sent',
+    SKIPPED: 'Skipped',
+    PENDING: 'Pending',
+  };
+
+  /* ══════════════════════════════════════════════
+     PUBLIC: exportExcel
+     Generates and triggers download of .xlsx report.
+
+     @param partners   Partner[]   — full partner array
+     @param sentSet    Set<number> — indices that were sent
+     @param skippedSet Set<number> — indices that were skipped (optional)
+     @returns Promise<void>
+  ══════════════════════════════════════════════ */
+  function exportExcel(partners, sentSet, skippedSet = new Set()) {
+    return new Promise((resolve, reject) => {
+      try {
+        if (typeof XLSX === 'undefined') {
+          throw new Error('SheetJS not loaded. Check CDN import.');
+        }
+        if (!partners?.length) {
+          throw new Error('No partners to export.');
+        }
+
+        const wb       = XLSX.utils.book_new();
+        const fileName = _buildFileName();
+
+        // Sheet 1: Dispatch Report (all partners)
+        const dispatchWs = _buildDispatchSheet(partners, sentSet, skippedSet);
+        XLSX.utils.book_append_sheet(wb, dispatchWs, 'Dispatch Report');
+
+        // Sheet 2: Summary
+        const summaryWs = _buildSummarySheet(partners, sentSet, skippedSet);
+        XLSX.utils.book_append_sheet(wb, summaryWs, 'Summary');
+
+        XLSX.writeFile(wb, fileName);
+        console.log(`[Report] Exported: ${fileName}`);
+        resolve();
+
+      } catch (err) {
+        console.error('[Report] Export failed:', err);
+        reject(err);
+      }
+    });
+  }
+
+  /* ══════════════════════════════════════════════
+     PUBLIC: exportSentOnly
+     Convenience: exports only dispatched partners
+  ══════════════════════════════════════════════ */
+  function exportSentOnly(partners, sentSet) {
+    return new Promise((resolve, reject) => {
+      try {
+        if (typeof XLSX === 'undefined') throw new Error('SheetJS not loaded.');
+        if (!sentSet.size) throw new Error('No sent partners to export.');
+
+        const wb       = XLSX.utils.book_new();
+        const fileName = _buildFileName('Sent_Only');
+
+        const sentPartners  = [];
+        const sentOnlySet   = new Set();
+        let   newIdx        = 0;
+
+        partners.forEach((p, i) => {
+          if (sentSet.has(i)) {
+            sentPartners.push(p);
+            sentOnlySet.add(newIdx++);
+          }
+        });
+
+        const ws = _buildDispatchSheet(sentPartners, sentOnlySet, new Set(), true);
+        XLSX.utils.book_append_sheet(wb, ws, 'Sent Partners');
+        XLSX.writeFile(wb, fileName);
+        resolve();
+      } catch (err) {
+        reject(err);
+      }
+    });
+  }
+
+  /* ══════════════════════════════════════════════
+     PUBLIC: generateTextSummary
+     Returns a plain-text summary for copy/paste
+  ══════════════════════════════════════════════ */
+  function generateTextSummary(partners, sentSet, skippedSet = new Set()) {
+    const total     = partners.length;
+    const sent      = sentSet.size;
+    const skipped   = skippedSet.size;
+    const remaining = total - sent - skipped;
+    const pct       = total > 0 ? Math.round((sent / total) * 100) : 0;
+    const now       = _formatDateTime(new Date());
+
+    return [
+      '═══════════════════════════════════',
+      '  YLP 2026 Partner Dispatch Report',
+      '  Keranihat Location',
+      '═══════════════════════════════════',
+      `  Generated:  ${now}`,
+      `  Total:      ${total} partners`,
+      `  Sent:       ${sent}`,
+      `  Remaining:  ${remaining}`,
+      `  Skipped:    ${skipped}`,
+      `  Completed:  ${pct}%`,
+      '═══════════════════════════════════',
+    ].join('\n');
+  }
+
+  /* ══════════════════════════════════════════════
+     INTERNAL: build dispatch sheet
+     Columns: Partner Name | Mobile Number | Status | Date | Time
+  ══════════════════════════════════════════════ */
+  function _buildDispatchSheet(partners, sentSet, skippedSet, sentOnly = false) {
+    const headers = [
+      'Partner Name',
+      'Mobile Number',
+      'Status',
+      'Date',
+      'Time',
+    ];
+
+    const rows = [headers];
+
+    partners.forEach((p, i) => {
+      const isSent    = sentSet.has(i);
+      const isSkipped = skippedSet.has(i);
+
+      if (sentOnly && !isSent) return;
+
+      // Resolve status
+      const statusLabel = isSent    ? STATUS.SENT
+                        : isSkipped ? STATUS.SKIPPED
+                        : STATUS.PENDING;
+
+      // Resolve timestamp
+      let date = '—';
+      let time = '—';
+
+      if (isSent) {
+        const sentTime = StorageModule.getSentTime(i);
+        if (sentTime) {
+          const parts = _splitDateTime(sentTime);
+          date = parts.date;
+          time = parts.time;
+        }
+      } else if (isSkipped) {
+        const skippedTime = StorageModule.getSkippedTime(i);
+        if (skippedTime) {
+          const parts = _splitDateTime(skippedTime);
+          date = parts.date;
+          time = parts.time;
+        }
+      }
+
+      rows.push([
+        p.name,
+        p.mobile,
+        statusLabel,
+        date,
+        time,
+      ]);
+    });
+
+    const ws = XLSX.utils.aoa_to_sheet(rows);
+
+    // Column widths
+    ws['!cols'] = [
+      { wch: 30 }, // Partner Name
+      { wch: 16 }, // Mobile Number
+      { wch: 10 }, // Status
+      { wch: 14 }, // Date
+      { wch: 10 }, // Time
+    ];
+
+    // Bold header row
+    const headerRange = XLSX.utils.decode_range(ws['!ref']);
+    for (let col = headerRange.s.c; col <= headerRange.e.c; col++) {
+      const cellAddr = XLSX.utils.encode_cell({ r: 0, c: col });
+      if (!ws[cellAddr]) continue;
+      ws[cellAddr].s = { font: { bold: true } };
+    }
+
+    return ws;
+  }
+
+  /* ══════════════════════════════════════════════
+     INTERNAL: build summary sheet
+  ══════════════════════════════════════════════ */
+  function _buildSummarySheet(partners, sentSet, skippedSet) {
+    const total     = partners.length;
+    const sent      = sentSet.size;
+    const skipped   = skippedSet.size;
+    const remaining = total - sent - skipped;
+    const pct       = total > 0 ? Math.round((sent / total) * 100) : 0;
+    const now       = _formatDateTime(new Date());
+
+    const rows = [
+      ['Partner KPI Communication · CTG South Area · Dispatch Summary'],
+      [''],
+      ['Location',     'CTG South Area'],
+      ['Generated',    now],
+      [''],
+      ['── Dispatch Statistics ──', ''],
+      ['Total Records',   total],
+      ['Sent',            sent],
+      ['Remaining',       remaining],
+      ['Skipped',         skipped],
+      ['Completed %',     `${pct}%`],
+      [''],
+      ['── Sent Partners ──', ''],
+      ['#', 'Partner Name', 'Mobile Number', 'Date', 'Time'],
+    ];
+
+    let serial = 0;
+    partners.forEach((p, i) => {
+      if (!sentSet.has(i)) return;
+      serial++;
+      const sentTime = StorageModule.getSentTime(i) || '—';
+      const parts    = sentTime !== '—' ? _splitDateTime(sentTime) : { date: '—', time: '—' };
+      rows.push([serial, p.name, p.mobile, parts.date, parts.time]);
+    });
+
+    if (serial === 0) rows.push(['', 'No partners sent yet']);
+
+    const ws = XLSX.utils.aoa_to_sheet(rows);
+    ws['!cols'] = [
+      { wch: 5  },
+      { wch: 30 },
+      { wch: 16 },
+      { wch: 14 },
+      { wch: 10 },
+    ];
+
+    return ws;
+  }
+
+  /* ── Helpers ─────────────────────────────────── */
+  function _buildFileName(suffix = '') {
+    const d    = new Date();
+    const date = d.toISOString().slice(0, 10);
+    const tag  = suffix ? `_${suffix}` : '';
+    return `YLP_Dispatch_Report_${date}${tag}.xlsx`;
+  }
+
+  function _formatDateTime(date) {
+    return date.toLocaleString('en-BD', {
+      year:   'numeric',
+      month:  'short',
+      day:    '2-digit',
+      hour:   '2-digit',
+      minute: '2-digit',
+      hour12: true,
+    });
+  }
+
+  /**
+   * Split a stored timestamp string (e.g. "21 Jul 2026, 03:45 PM")
+   * into separate { date, time } strings for export columns.
+   */
+  function _splitDateTime(timestampStr) {
+    if (!timestampStr || timestampStr === '—') return { date: '—', time: '—' };
+
+    // Try to split on comma: "21 Jul 2026, 03:45 PM"
+    const commaIdx = timestampStr.lastIndexOf(',');
+    if (commaIdx !== -1) {
+      return {
+        date: timestampStr.slice(0, commaIdx).trim(),
+        time: timestampStr.slice(commaIdx + 1).trim(),
+      };
+    }
+
+    // Fallback: try to parse as Date
+    try {
+      const d = new Date(timestampStr);
+      if (!isNaN(d)) {
+        return {
+          date: d.toLocaleDateString('en-BD', { day: '2-digit', month: 'short', year: 'numeric' }),
+          time: d.toLocaleTimeString('en-BD', { hour: '2-digit', minute: '2-digit', hour12: true }),
+        };
+      }
+    } catch (_) { /* ignore */ }
+
+    return { date: timestampStr, time: '—' };
+  }
+
+  /* ── PUBLIC API ─────────────────────────────── */
+  return {
+    exportExcel,
+    exportSentOnly,
+    generateTextSummary,
+  };
+
+})();
+
+  </script>
+  <script>
+/**
+ * app.js — YLP Partner Tool · Main Application Controller
+ *
+ * Responsibilities:
+ *  - Application state (partners array, currentIndex, sentSet)
+ *  - DOM wiring for all interactive elements
+ *  - Delegating to: excel.js, storage.js, sms.js, report.js
+ *  - Theme toggle (dark / light)
+ *  - Search/filter logic
+ *  - Stats dashboard updates
+ *  - Toast notification system
+ *  - Modal (confirm dialog) system
+ *  - Bottom nav tab switching
+ *
+ * State shape:
+ *  App.state = {
+ *    partners:     Array<{ name, mobile, points, message }>,
+ *    currentIndex: number,
+ *    sentSet:      Set<number>,  // indices of sent partners
+ *    filtered:     Array<{ partner, originalIndex }> | null,
+ *    theme:        'dark' | 'light',
+ *    loaded:       boolean,
+ *    sessionStart: Date,
+ *  }
+ */
+
+/* ══════════════════════════════════════════════
+   NAMESPACE
+══════════════════════════════════════════════ */
+const App = (() => {
+
+  /* ── STATE ──────────────────────────────────── */
+  const state = {
+    partners:          [],
+    allPartners:       [],   // full unfiltered list
+    currentIndex:      0,
+    sentSet:           new Set(),
+    skippedSet:        new Set(),
+    filtered:          null,       // null = no active search
+    activeTsaLocation: null,       // null = show all locations
+    activeRoute:       null,       // null = show all routes
+    theme:             'dark',
+    loaded:            false,
+    fileName:          '',
+    sessionStart:      new Date(),
+  };
+
+  /* ── DOM REFS ───────────────────────────────── */
+  const $ = id => document.getElementById(id);
+
+  const DOM = {
+    // App bar
+    themeToggle:   $('themeToggle'),
+    themeIcon:     $('themeIcon'),
+    syncDot:       $('syncDot'),
+
+    // Upload
+    uploadZone:    $('uploadZone'),
+    fileInput:     $('fileInput'),
+    browseBtn:     $('browseBtn'),
+    fileLoadedBar: $('fileLoadedBar'),
+    loadedFileName:$('loadedFileName'),
+    loadedFileMeta:$('loadedFileMeta'),
+    clearFileBtn:  $('clearFileBtn'),
+
+    // Stats
+    valTotal:          $('valTotal'),
+    valSent:           $('valSent'),
+    valPending:        $('valPending'),
+    valSkipped:        $('valSkipped'),
+    valCompleted:      $('valCompleted'),
+    progressSent:      $('progressSent'),
+    progressCompleted: $('progressCompleted'),
+    subSkipped:        $('subSkipped'),
+    valAvgPts:         $('valAvgPts'),
+    valTopPts:     $('valTopPts'),
+    subTopPts:     $('subTopPts'),
+    valSession:    $('valSession'),
+    subTotal:      $('subTotal'),
+    subPending:    $('subPending'),
+    subSession:    $('subSession'),
+
+    // Search
+    searchInput:   $('searchInput'),
+    searchClear:   $('searchClear'),
+    searchMeta:    $('searchMeta'),
+
+    // TSA Filter
+    sectionTsaFilter:  $('sectionTsaFilter'),
+    tsaChipsContainer: $('tsaChipsContainer'),
+    tsaFilterMeta:     $('tsaFilterMeta'),
+
+    // Route/Sec Filter
+    sectionRouteFilter: $('sectionRouteFilter'),
+    routeFilterSelect:  $('routeFilterSelect'),
+    routeFilterMeta:    $('routeFilterMeta'),
+
+    // Card
+    emptyState:    $('emptyState'),
+    partnerCard:   $('partnerCard'),
+    noResults:     $('noResults'),
+    cardIndex:     $('cardIndex'),
+    cardIndexOf:   $('cardIndexOf'),
+    cardStatus:    $('cardStatus'),
+    cardName:      $('cardName'),
+    cardPoints:    $('cardPoints'),
+    cardMobile:    $('cardMobile'),
+    cardMessage:   $('cardMessage'),
+    cardTimestamp: $('cardTimestamp'),
+    cardLocation:  $('cardLocation'),
+    cardLocationText: $('cardLocationText'),
+    copyMobileBtn: $('copyMobileBtn'),
+    copyMsgBtn:    $('copyMsgBtn'),
+
+    // Actions
+    sendSmsBtn:    $('sendSmsBtn'),
+    prevBtn:       $('prevBtn'),
+    skipBtn:       $('skipBtn'),
+    nextBtn:       $('nextBtn'),
+    sendBtnSub:    $('sendBtnSub'),
+    prevBtnSub:    $('prevBtnSub'),
+    skipBtnSub:    $('skipBtnSub'),
+    nextBtnSub:    $('nextBtnSub'),
+    exportBtn:     $('exportBtn'),
+    exportBadge:   $('exportBadge'),
+
+    // List
+    sectionList:   $('sectionList'),
+    partnerList:   $('partnerList'),
+    listCount:     $('listCount'),
+    clearSearchBtn2: $('clearSearchBtn2'),
+
+    // Modal
+    modalOverlay:  $('modalOverlay'),
+    modalTitle:    $('modalTitle'),
+    modalBody:     $('modalBody'),
+    modalCancel:   $('modalCancel'),
+    modalConfirm:  $('modalConfirm'),
+
+    // Toast
+    toastContainer: $('toastContainer'),
+
+    // Nav
+    navTabs: document.querySelectorAll('.nav-tab'),
+  };
+
+  /* ══════════════════════════════════════════════
+     INIT
+  ══════════════════════════════════════════════ */
+  function init() {
+    _restoreTheme();
+    _restoreSession();
+    _bindEvents();
+    _updateStats();
+    _updateCard();
+    _updateActions();
+    _updateSessionTime();
+    setInterval(_updateSessionTime, 30_000);
+    console.log('[YLP] App initialized. Waiting for Excel upload.');
+  }
+
+  /* ══════════════════════════════════════════════
+     EVENT BINDING
+  ══════════════════════════════════════════════ */
+  function _bindEvents() {
+    // Theme
+    DOM.themeToggle.addEventListener('click', toggleTheme);
+
+    // Upload zone — click
+    DOM.uploadZone.addEventListener('click', () => DOM.fileInput.click());
+    DOM.uploadZone.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); DOM.fileInput.click(); }
+    });
+
+    // Browse button (stops propagation so zone click fires once)
+    DOM.browseBtn.addEventListener('click', e => { e.stopPropagation(); DOM.fileInput.click(); });
+
+    // File input change
+    DOM.fileInput.addEventListener('change', _handleFileSelect);
+
+    // Drag & drop
+    DOM.uploadZone.addEventListener('dragover',  e => { e.preventDefault(); DOM.uploadZone.classList.add('drag-over'); });
+    DOM.uploadZone.addEventListener('dragleave', () => DOM.uploadZone.classList.remove('drag-over'));
+    DOM.uploadZone.addEventListener('drop',      _handleFileDrop);
+
+    // Clear file
+    DOM.clearFileBtn.addEventListener('click', _clearData);
+
+    // Search — debounced for performance at 10k+ records
+    DOM.searchInput.addEventListener('input', _debounce(_handleSearch, 180));
+    DOM.searchClear.addEventListener('click', _clearSearch);
+    DOM.clearSearchBtn2.addEventListener('click', _clearSearch);
+
+    // Card buttons
+    DOM.copyMobileBtn.addEventListener('click', _copyMobile);
+    DOM.copyMsgBtn.addEventListener('click',    _copyMessage);
+
+    // Action buttons
+    DOM.sendSmsBtn.addEventListener('click', _sendSms);
+    DOM.prevBtn.addEventListener('click',    _prevPartner);
+    DOM.skipBtn.addEventListener('click',    _skipPartner);
+    DOM.nextBtn.addEventListener('click',    _nextPartner);
+    DOM.exportBtn.addEventListener('click',  _exportReport);
+
+    // Modal
+    DOM.modalCancel.addEventListener('click',  () => _closeModal());
+    DOM.modalOverlay.addEventListener('click', e => { if (e.target === DOM.modalOverlay) _closeModal(); });
+
+    // Bottom nav
+    DOM.navTabs.forEach(tab => tab.addEventListener('click', () => _switchTab(tab.dataset.tab)));
+  }
+
+  /* ══════════════════════════════════════════════
+     FILE HANDLING  (delegates to excel.js)
+  ══════════════════════════════════════════════ */
+  function _handleFileSelect(e) {
+    const file = e.target.files?.[0];
+    if (file) _loadFile(file);
+    // Reset input so same file can be re-selected
+    DOM.fileInput.value = '';
+  }
+
+  function _handleFileDrop(e) {
+    e.preventDefault();
+    DOM.uploadZone.classList.remove('drag-over');
+    const file = e.dataTransfer?.files?.[0];
+    if (file) _loadFile(file);
+  }
+
+  function _loadFile(file) {
+    showToast('📂 Parsing Excel file…', 'info');
+    DOM.syncDot.classList.add('loading');
+
+    ExcelModule.parseFile(file)
+      .then(partners => {
+        state.allPartners      = partners;
+        state.partners         = partners;
+        state.currentIndex     = 0;
+        state.sentSet          = new Set();
+        state.skippedSet       = new Set();
+        state.loaded           = true;
+        state.fileName         = file.name;
+        state.activeTsaLocation = null;
+
+        // Show loaded bar
+        DOM.fileLoadedBar.removeAttribute('hidden');
+        DOM.loadedFileName.textContent = file.name;
+        DOM.loadedFileMeta.textContent = `${partners.length} partners loaded`;
+        DOM.syncDot.classList.remove('loading');
+        DOM.syncDot.classList.add('active');
+
+        // Build TSA filter chips
+        _buildTsaFilter(partners);
+
+        // Build Route/Sec filter
+        _buildRouteFilter(partners);
+
+        // Persist to storage (full save on load)
+        StorageModule.save(state);
+        StorageModule.updateFileName(file.name);
+
+        _updateStats();
+        _updateCard();
+        _updateActions();
+        showToast(`✅ ${partners.length} partners loaded`, 'success');
+      })
+      .catch(err => {
+        DOM.syncDot.classList.remove('loading');
+        showToast(`❌ Failed to parse file: ${err.message}`, 'error');
+        console.error('[YLP] Excel parse error:', err);
+      });
+  }
+
+  function _clearData() {
+    showModal({
+      title:   'Clear data?',
+      body:    'This will reset all partners and sent history for this session.',
+      onConfirm: () => {
+        state.partners          = [];
+        state.allPartners       = [];
+        state.currentIndex      = 0;
+        state.sentSet           = new Set();
+        state.skippedSet        = new Set();
+        state.loaded            = false;
+        state.filtered          = null;
+        state.activeTsaLocation = null;
+        state.activeRoute       = null;
+
+        DOM.fileLoadedBar.setAttribute('hidden', '');
+        DOM.syncDot.classList.remove('active');
+        DOM.sectionTsaFilter.setAttribute('hidden', '');
+        DOM.tsaChipsContainer.innerHTML = '';
+        DOM.tsaChipsContainer.value = '';
+        DOM.sectionRouteFilter.setAttribute('hidden', '');
+        DOM.routeFilterSelect.innerHTML = '';
+        DOM.routeFilterSelect.value = '';
+        StorageModule.clear();
+        _clearSearch();
+        _updateStats();
+        _updateCard();
+        _updateActions();
+        showToast('🗑 Data cleared', 'info');
+      }
+    });
+  }
+
+  /* ══════════════════════════════════════════════
+     TSA LOCATION FILTER
+  ══════════════════════════════════════════════ */
+  function _buildTsaFilter(partners) {
+    // Collect unique locations (sorted)
+    const locationSet = new Set();
+    partners.forEach(p => { if (p.location) locationSet.add(p.location); });
+    const locations = [...locationSet].sort();
+
+    if (locations.length === 0) return;
+
+    // Show filter section
+    DOM.sectionTsaFilter.removeAttribute('hidden');
+
+    // Build select options
+    const select = DOM.tsaChipsContainer;
+    select.innerHTML = '';
+
+    // "All" option
+    const allOpt = document.createElement('option');
+    allOpt.value = '';
+    allOpt.textContent = `All Locations (${partners.length})`;
+    select.appendChild(allOpt);
+
+    // Per-location options
+    locations.forEach(loc => {
+      const count = partners.filter(p => p.location === loc).length;
+      const opt = document.createElement('option');
+      opt.value = loc;
+      opt.textContent = `📍 ${loc} (${count})`;
+      select.appendChild(opt);
+    });
+
+    // Bind change event (remove old listener by replacing node clone)
+    const fresh = select.cloneNode(true);
+    select.parentNode.replaceChild(fresh, select);
+    DOM.tsaChipsContainer = fresh;
+
+    fresh.addEventListener('change', () => {
+      _applyTsaFilter(fresh.value || null);
+    });
+
+    DOM.tsaFilterMeta.textContent = `${locations.length} TSA locations · ${partners.length} total partners`;
+  }
+
+  function _applyTsaFilter(location) {
+    state.activeTsaLocation = location;
+    state.activeRoute       = null;
+    state.currentIndex = 0;
+    state.filtered = null;
+    _clearSearch();
+
+    // Filter partners
+    if (!location) {
+      state.partners = state.allPartners;
+    } else {
+      state.partners = state.allPartners.filter(p => p.location === location);
+    }
+
+    // Rebuild sentSet/skippedSet indices to match new partners array
+    state.sentSet    = new Set();
+    state.skippedSet = new Set();
+
+    // Rebuild Route filter for the new TSA scope
+    _buildRouteFilter(state.partners);
+
+    // Sync dropdown value (in case called programmatically)
+    if (DOM.tsaChipsContainer.tagName === 'SELECT') {
+      DOM.tsaChipsContainer.value = location || '';
+    }
+
+    DOM.tsaFilterMeta.textContent = location
+      ? `📍 ${location} · ${state.partners.length} partners`
+      : `All ${state.partners.length} partners`;
+
+    _updateStats();
+    _updateCard();
+    _updateActions();
+    showToast(`📍 ${location || 'All'}: ${state.partners.length} partners`, 'info', 2000);
+  }
+
+  /* ══════════════════════════════════════════════
+     ROUTE / SECTION FILTER
+  ══════════════════════════════════════════════ */
+  function _buildRouteFilter(partners) {
+    // Collect unique routes (sorted)
+    const routeSet = new Set();
+    partners.forEach(p => { if (p.route) routeSet.add(p.route); });
+    const routes = [...routeSet].sort();
+
+    if (routes.length === 0) return;
+
+    // Show filter section
+    DOM.sectionRouteFilter.removeAttribute('hidden');
+
+    // Build select options
+    const select = DOM.routeFilterSelect;
+    select.innerHTML = '';
+
+    // "All" option
+    const allOpt = document.createElement('option');
+    allOpt.value = '';
+    allOpt.textContent = `All Routes (${partners.length})`;
+    select.appendChild(allOpt);
+
+    // Per-route options
+    routes.forEach(rt => {
+      const count = partners.filter(p => p.route === rt).length;
+      const opt = document.createElement('option');
+      opt.value = rt;
+      opt.textContent = `🗺️ ${rt} (${count})`;
+      select.appendChild(opt);
+    });
+
+    // Rebind change event (fresh clone to avoid duplicate listeners)
+    const fresh = select.cloneNode(true);
+    select.parentNode.replaceChild(fresh, select);
+    DOM.routeFilterSelect = fresh;
+
+    fresh.addEventListener('change', () => {
+      _applyRouteFilter(fresh.value || null);
+    });
+
+    DOM.routeFilterMeta.textContent = `${routes.length} routes · ${partners.length} total partners`;
+  }
+
+  function _applyRouteFilter(route) {
+    state.activeRoute  = route;
+    state.currentIndex = 0;
+    state.filtered     = null;
+    _clearSearch();
+
+    // Source: apply on top of allPartners, also respect active TSA location
+    const base = state.activeTsaLocation
+      ? state.allPartners.filter(p => p.location === state.activeTsaLocation)
+      : state.allPartners;
+
+    if (!route) {
+      state.partners = base;
+    } else {
+      state.partners = base.filter(p => p.route === route);
+    }
+
+    state.sentSet    = new Set();
+    state.skippedSet = new Set();
+
+    // Sync dropdown value
+    if (DOM.routeFilterSelect.tagName === 'SELECT') {
+      DOM.routeFilterSelect.value = route || '';
+    }
+
+    DOM.routeFilterMeta.textContent = route
+      ? `🗺️ Route ${route} · ${state.partners.length} partners`
+      : `All ${state.partners.length} partners`;
+
+    _updateStats();
+    _updateCard();
+    _updateActions();
+    showToast(`🗺️ Route ${route || 'All'}: ${state.partners.length} partners`, 'info', 2000);
+  }
+
+  /* ══════════════════════════════════════════════
+     SEARCH / FILTER
+  ══════════════════════════════════════════════ */
+  function _handleSearch() {
+    const q = DOM.searchInput.value.trim().toLowerCase();
+    DOM.searchClear.removeAttribute('hidden');
+
+    if (!q) { _clearSearch(); return; }
+    if (!state.loaded) { DOM.searchMeta.textContent = 'Load data first'; return; }
+
+    const results = state.partners
+      .map((p, i) => ({ partner: p, originalIndex: i }))
+      .filter(({ partner }) =>
+        partner.name.toLowerCase().includes(q) ||
+        String(partner.mobile).includes(q)
+      );
+
+    state.filtered = results;
+    _renderList(results);
+    DOM.searchMeta.textContent = `${results.length} result${results.length !== 1 ? 's' : ''}`;
+
+    if (results.length === 0) {
+      DOM.partnerCard.setAttribute('hidden', '');
+      DOM.noResults.removeAttribute('hidden');
+      DOM.sectionList.setAttribute('hidden', '');
+    } else {
+      DOM.noResults.setAttribute('hidden', '');
+      DOM.sectionList.removeAttribute('hidden');
+      // Jump card to first result
+      state.currentIndex = results[0].originalIndex;
+      _updateCard();
+    }
+  }
+
+  function _clearSearch() {
+    DOM.searchInput.value = '';
+    DOM.searchClear.setAttribute('hidden', '');
+    DOM.searchMeta.textContent = '';
+    DOM.sectionList.setAttribute('hidden', '');
+    DOM.noResults.setAttribute('hidden', '');
+    state.filtered = null;
+    _updateCard();
+    _updateActions();
+  }
+
+  const LIST_PAGE = 100; // max visible results for DOM performance
+
+  function _renderList(results) {
+    DOM.listCount.textContent = results.length;
+
+    // Build fragment to minimise reflows
+    const frag    = document.createDocumentFragment();
+    const visible = results.slice(0, LIST_PAGE);
+
+    visible.forEach(({ partner, originalIndex }) => {
+      const item = document.createElement('div');
+      item.className = 'partner-list-item' + (state.sentSet.has(originalIndex) ? ' is-sent' : '');
+      item.setAttribute('role', 'listitem');
+      item.setAttribute('tabindex', '0');
+      item.dataset.index = originalIndex;
+
+      const initial = (partner.name[0] || '?').toUpperCase();
+      item.innerHTML =
+        `<div class="list-item__avatar" aria-hidden="true">${initial}</div>` +
+        `<div class="list-item__info">` +
+          `<span class="list-item__name">${_escHtml(partner.name)}</span>` +
+          `<span class="list-item__mobile">${partner.mobile}</span>` +
+        `</div>` +
+        `<span class="list-item__pts">⭐ ${partner.points}</span>`;
+
+      item.addEventListener('click', () => {
+        state.currentIndex = originalIndex;
+        _updateCard();
+        _updateActions();
+        document.getElementById('sectionCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      item.addEventListener('keydown', e => { if (e.key === 'Enter') item.click(); });
+
+      frag.appendChild(item);
+    });
+
+    // "N more" hint when results exceed page
+    if (results.length > LIST_PAGE) {
+      const more = document.createElement('div');
+      more.className = 'partner-list-more';
+      more.textContent = `+ ${results.length - LIST_PAGE} more — refine your search`;
+      frag.appendChild(more);
+    }
+
+    // Single DOM write
+    DOM.partnerList.innerHTML = '';
+    DOM.partnerList.appendChild(frag);
+  }
+
+  /* ══════════════════════════════════════════════
+     CARD RENDER
+  ══════════════════════════════════════════════ */
+  function _updateCard() {
+    if (!state.loaded || state.partners.length === 0) {
+      DOM.emptyState.removeAttribute('hidden');
+      DOM.partnerCard.setAttribute('hidden', '');
+      DOM.noResults.setAttribute('hidden', '');
+      return;
+    }
+
+    const partner = state.partners[state.currentIndex];
+    if (!partner) return;
+
+    DOM.emptyState.setAttribute('hidden', '');
+    DOM.partnerCard.removeAttribute('hidden');
+    DOM.noResults.setAttribute('hidden', '');
+
+    // Header
+    DOM.cardIndex.textContent   = `#${state.currentIndex + 1}`;
+    DOM.cardIndexOf.textContent = `of ${state.partners.length}`;
+
+    // Status
+    const isSent    = state.sentSet.has(state.currentIndex);
+    const isSkipped = state.skippedSet.has(state.currentIndex);
+    const statusLabel = isSent ? 'Sent ✓' : isSkipped ? 'Skipped' : 'Pending';
+    const statusKey   = isSent ? 'sent'   : isSkipped ? 'skipped' : 'pending';
+    DOM.cardStatus.textContent    = statusLabel;
+    DOM.cardStatus.dataset.status = statusKey;
+
+    // Identity
+    DOM.cardName.textContent   = partner.name;
+    DOM.cardPoints.textContent = partner.points;
+
+    // Location badge
+    if (partner.location) {
+      DOM.cardLocationText.textContent = partner.location;
+      DOM.cardLocation.removeAttribute('hidden');
+    } else {
+      DOM.cardLocation.setAttribute('hidden', '');
+    }
+
+    // Contact
+    DOM.cardMobile.textContent = _formatMobile(partner.mobile);
+
+    // Message (SMS body — short template if the Excel "SMS" column has
+    // one, otherwise a sanitized/capped fallback of the WhatsApp text)
+    DOM.cardMessage.textContent = SmsModule.getSmsPreview(partner);
+
+    // Timestamp
+    const sentTime    = StorageModule.getSentTime(state.currentIndex);
+    const skippedTime = StorageModule.getSkippedTime(state.currentIndex);
+    DOM.cardTimestamp.textContent = isSent    ? `Sent at ${sentTime || '—'}`
+                                  : isSkipped ? `Skipped at ${skippedTime || '—'}`
+                                  : 'Not yet sent';
+
+    // Trigger entrance animation
+    DOM.partnerCard.style.animation = 'none';
+    DOM.partnerCard.offsetHeight;    // reflow
+    DOM.partnerCard.style.animation = '';
+  }
+
+  /* ══════════════════════════════════════════════
+     STATS DASHBOARD
+  ══════════════════════════════════════════════ */
+  function _updateStats() {
+    const total     = state.partners.length;
+    const sent      = state.sentSet.size;
+    const skipped   = state.skippedSet.size;
+    const remaining = total - sent - skipped;
+    const pct       = total > 0 ? Math.round((sent / total) * 100) : 0;
+
+    DOM.valTotal.textContent   = total   || '—';
+    DOM.valSent.textContent    = sent;
+    DOM.valPending.textContent = state.loaded ? remaining : '—';
+    DOM.valSkipped.textContent = skipped;
+    DOM.valCompleted.textContent = `${pct}%`;
+    DOM.subTotal.textContent   = state.loaded
+      ? (state.activeTsaLocation ? state.activeTsaLocation : 'CTG South Area')
+      : 'no file';
+    DOM.subSkipped.textContent = skipped === 1 ? '1 bypassed' : `${skipped} bypassed`;
+
+    // Progress bars
+    DOM.progressSent.style.width      = `${pct}%`;
+    DOM.progressCompleted.style.width = `${pct}%`;
+
+    if (state.loaded && total > 0) {
+      const pts   = state.partners.map(p => Number(p.points) || 0);
+      const avg   = Math.round(pts.reduce((a, b) => a + b, 0) / pts.length);
+      const maxPts = Math.max(...pts);
+      const topP   = state.partners.find(p => Number(p.points) === maxPts);
+
+      DOM.valAvgPts.textContent  = avg;
+      DOM.valTopPts.textContent  = maxPts;
+      DOM.subTopPts.textContent  = topP?.name || '—';
+    } else {
+      DOM.valAvgPts.textContent  = '—';
+      DOM.valTopPts.textContent  = '—';
+      DOM.subTopPts.textContent  = '—';
+    }
+
+    // Export badge
+    DOM.exportBadge.textContent = `${sent} sent`;
+  }
+
+  function _updateSessionTime() {
+    const now     = new Date();
+    const elapsed = Math.floor((now - state.sessionStart) / 60_000);
+    if (elapsed < 1) {
+      DOM.valSession.textContent  = 'Just started';
+    } else {
+      DOM.valSession.textContent  = `${elapsed}m`;
+      DOM.subSession.textContent  = 'session duration';
+    }
+  }
+
+  /* ══════════════════════════════════════════════
+     ACTION BUTTONS
+  ══════════════════════════════════════════════ */
+  function _updateActions() {
+    const loaded    = state.loaded && state.partners.length > 0;
+    const partner   = loaded ? state.partners[state.currentIndex] : null;
+    const isSent    = state.sentSet.has(state.currentIndex);
+    const isSkipped = state.skippedSet.has(state.currentIndex);
+    const pending   = state.partners.length - state.sentSet.size - state.skippedSet.size;
+
+    // Send button — disabled if already sent (allow re-send if only skipped)
+    DOM.sendSmsBtn.disabled = !loaded || isSent;
+    DOM.sendBtnSub.textContent = !loaded
+      ? 'Load data first'
+      : isSent   ? 'Already sent ✓'
+      : isSkipped ? 'Skipped — resend?'
+      : `⭐ ${partner?.points || 0} pts`;
+
+    // Prev button
+    const hasPrev = loaded && state.currentIndex > 0;
+    DOM.prevBtn.disabled = !hasPrev;
+    DOM.prevBtnSub.textContent = loaded ? `#${state.currentIndex} back` : '—';
+
+    // Skip button — disabled if already sent
+    DOM.skipBtn.disabled = !loaded || isSent;
+    DOM.skipBtnSub.textContent = !loaded
+      ? '—'
+      : isSkipped ? 'Skipped ✓'
+      : `${pending} left`;
+
+    // Next button
+    const hasNext = loaded && state.currentIndex < state.partners.length - 1;
+    DOM.nextBtn.disabled = !hasNext;
+    DOM.nextBtnSub.textContent = loaded ? `${pending} pending` : '— remaining';
+
+    // Export
+    DOM.exportBtn.disabled = state.sentSet.size === 0;
+  }
+
+  /* ── SEND SMS ────────────────────────────────── */
+  function _sendSms() {
+    if (!state.loaded) return;
+    const partner = state.partners[state.currentIndex];
+    if (!partner) return;
+
+    // Duplicate guard
+    if (state.sentSet.has(state.currentIndex)) {
+      showToast('⚠️ Already sent to this partner', 'info');
+      return;
+    }
+
+    // If previously skipped, remove from skipped on send
+    if (state.skippedSet.has(state.currentIndex)) {
+      state.skippedSet.delete(state.currentIndex);
+    }
+
+    SmsModule.sendSms(partner, state.currentIndex, {
+      onSuccess: (idx) => {
+        state.sentSet.add(idx);
+        StorageModule.markSent(idx);
+        StorageModule.save(state);
+        _updateStats();
+        _updateCard();
+        _updateActions();
+        showToast(`📩 SMS opened for ${partner.name}`, 'success');
+        // Auto-advance to next unsent/unskipped partner after 1.5s
+        setTimeout(_autoAdvance, 1500);
+      },
+      onError: (err) => {
+        showToast(`❌ Dispatch failed: ${err}`, 'error');
+      }
+    });
+  }
+
+  /* ── AUTO-ADVANCE to next actionable partner ── */
+  function _autoAdvance() {
+    if (!state.loaded) return;
+    const total = state.partners.length;
+    let next = state.currentIndex + 1;
+    // Find next partner that is neither sent nor skipped
+    while (next < total) {
+      if (!state.sentSet.has(next) && !state.skippedSet.has(next)) break;
+      next++;
+    }
+    if (next < total) {
+      state.currentIndex = next;
+      _updateCard();
+      _updateActions();
+    }
+  }
+
+  /* ── SKIP ────────────────────────────────────── */
+  function _skipPartner() {
+    if (!state.loaded) return;
+    const idx = state.currentIndex;
+
+    // Cannot skip an already-sent partner
+    if (state.sentSet.has(idx)) {
+      showToast('Cannot skip an already-sent partner', 'info');
+      return;
+    }
+
+    // Toggle: if already skipped, un-skip
+    if (state.skippedSet.has(idx)) {
+      state.skippedSet.delete(idx);
+      StorageModule.save(state);
+      _updateCard();
+      _updateActions();
+      showToast('↩️ Skip removed', 'info');
+      return;
+    }
+
+    state.skippedSet.add(idx);
+    StorageModule.markSkipped(idx);
+    StorageModule.save(state);
+    _updateStats();
+    _updateCard();
+    _updateActions();
+    showToast(`⏭ Skipped ${state.partners[idx]?.name}`, 'info');
+
+    // Advance to next unsent/unskipped
+    _autoAdvance();
+  }
+
+  /* ── PREVIOUS ───────────────────────────────── */
+  function _prevPartner() {
+    if (!state.loaded) return;
+    if (state.currentIndex <= 0) return;
+    state.currentIndex--;
+    StorageModule.updateIndex(state.currentIndex); // lightweight: no partners rewrite
+    _updateCard();
+    _updateActions();
+  }
+
+  /* ── NEXT ────────────────────────────────────── */
+  function _nextPartner() {
+    if (!state.loaded) return;
+    if (state.currentIndex >= state.partners.length - 1) {
+      showToast('🎉 All partners visited!', 'success');
+      return;
+    }
+    state.currentIndex++;
+    StorageModule.updateIndex(state.currentIndex); // lightweight: no partners rewrite
+    _updateCard();
+    _updateActions();
+  }
+
+  /* ── EXPORT ──────────────────────────────────── */
+  function _exportReport() {
+    if (state.sentSet.size === 0) {
+      showToast('No messages sent yet', 'info');
+      return;
+    }
+
+    showModal({
+      title:   'Export Report?',
+      body:    `Export dispatch report for ${state.sentSet.size} sent partner${state.sentSet.size !== 1 ? 's' : ''}?`,
+      onConfirm: () => {
+        ReportModule.exportExcel(state.partners, state.sentSet, state.skippedSet)
+          .then(() => showToast('📥 Report exported!', 'success'))
+          .catch(err => showToast(`❌ Export failed: ${err.message}`, 'error'));
+      }
+    });
+  }
+
+  /* ── COPY HELPERS ──────────────────────────────── */
+  function _copyMobile() {
+    const partner = state.partners[state.currentIndex];
+    if (!partner) return;
+    _copyToClipboard(String(partner.mobile), 'Mobile number copied');
+  }
+
+  function _copyMessage() {
+    const partner = state.partners[state.currentIndex];
+    if (!partner) return;
+    _copyToClipboard(SmsModule.getSmsPreview(partner), 'SMS text copied');
+  }
+
+  function _copyToClipboard(text, successMsg) {
+    navigator.clipboard.writeText(text)
+      .then(() => showToast(`✅ ${successMsg}`, 'success'))
+      .catch(() => showToast('❌ Copy failed', 'error'));
+  }
+
+  /* ══════════════════════════════════════════════
+     THEME
+  ══════════════════════════════════════════════ */
+  function toggleTheme() {
+    state.theme = state.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = state.theme;
+    DOM.themeIcon.textContent = state.theme === 'dark' ? '🌙' : '☀️';
+    localStorage.setItem('ylp-theme', state.theme);
+  }
+
+  function _restoreTheme() {
+    const saved = localStorage.getItem('ylp-theme') || 'dark';
+    state.theme = saved;
+    document.documentElement.dataset.theme = saved;
+    DOM.themeIcon.textContent = saved === 'dark' ? '🌙' : '☀️';
+  }
+
+  /* ══════════════════════════════════════════════
+     SESSION RESTORE (from storage.js)
+  ══════════════════════════════════════════════ */
+  function _restoreSession() {
+    const saved = StorageModule.load();
+    if (saved && saved.partners?.length > 0) {
+      state.partners     = saved.partners;
+      state.allPartners  = saved.partners;
+      state.currentIndex = saved.currentIndex || 0;
+      state.sentSet      = new Set(saved.sentArray    || []);
+      state.skippedSet   = new Set(saved.skippedArray || []);
+      state.loaded       = true;
+
+      DOM.fileLoadedBar.removeAttribute('hidden');
+      DOM.loadedFileName.textContent = saved.fileName || 'Restored session';
+      DOM.loadedFileMeta.textContent = `${state.partners.length} partners loaded`;
+      DOM.syncDot.classList.add('active');
+
+      // Rebuild TSA filter if partners have location data
+      if (state.partners.some(p => p.location)) {
+        _buildTsaFilter(state.partners);
+      }
+
+      // Rebuild Route filter if partners have route data
+      if (state.partners.some(p => p.route)) {
+        _buildRouteFilter(state.partners);
+      }
+
+      _updateStats();
+      _updateCard();
+      _updateActions();
+      console.log('[YLP] Session restored:', state.partners.length, 'partners');
+    }
+  }
+
+  /* ══════════════════════════════════════════════
+     BOTTOM NAV
+  ══════════════════════════════════════════════ */
+  function _switchTab(tabId) {
+    DOM.navTabs.forEach(t => {
+      t.classList.toggle('nav-tab--active', t.dataset.tab === tabId);
+      t.setAttribute('aria-current', t.dataset.tab === tabId ? 'page' : 'false');
+    });
+
+    const sectionMap = {
+      dispatch: 'sectionCard',
+      stats:    'sectionStats',
+      list:     'sectionSearch',
+      report:   'sectionActions',
+    };
+    const target = document.getElementById(sectionMap[tabId]);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      // Trigger search focus when switching to list tab
+      if (tabId === 'list') setTimeout(() => DOM.searchInput?.focus(), 300);
+    }
+  }
+
+  /* ══════════════════════════════════════════════
+     TOAST SYSTEM
+  ══════════════════════════════════════════════ */
+  function showToast(message, type = 'info', duration = 3000) {
+    const toast = document.createElement('div');
+    toast.className = `toast toast--${type}`;
+    toast.textContent = message;
+    toast.setAttribute('role', 'alert');
+
+    DOM.toastContainer.appendChild(toast);
+
+    setTimeout(() => {
+      toast.classList.add('toast--out');
+      toast.addEventListener('animationend', () => toast.remove(), { once: true });
+    }, duration);
+  }
+
+  /* ══════════════════════════════════════════════
+     MODAL SYSTEM
+  ══════════════════════════════════════════════ */
+  let _pendingConfirm = null;
+
+  function showModal({ title, body, onConfirm }) {
+    DOM.modalTitle.textContent = title;
+    DOM.modalBody.textContent  = body;
+    DOM.modalOverlay.removeAttribute('hidden');
+    _pendingConfirm = onConfirm;
+    DOM.modalConfirm.focus();
+  }
+
+  function _closeModal() {
+    DOM.modalOverlay.setAttribute('hidden', '');
+    _pendingConfirm = null;
+  }
+
+  // Wire confirm button
+  DOM.modalConfirm.addEventListener('click', () => {
+    if (_pendingConfirm) _pendingConfirm();
+    _closeModal();
+  });
+
+  /* ══════════════════════════════════════════════
+     UTILITY
+  ══════════════════════════════════════════════ */
+  function _formatMobile(num) {
+    const s = String(num);
+    // Format: 01XXX-XXXXXX (BD style)
+    if (s.length === 10) return `0${s.slice(0,4)}-${s.slice(4)}`;
+    return s;
+  }
+
+  /* ── Debounce (search performance at 10k+ records) ── */
+  function _debounce(fn, delay) {
+    let timer;
+    return (...args) => {
+      clearTimeout(timer);
+      timer = setTimeout(() => fn.apply(this, args), delay);
+    };
+  }
+
+  function _escHtml(str) {
+    return str
+      .replace(/&/g,  '&amp;')
+      .replace(/</g,  '&lt;')
+      .replace(/>/g,  '&gt;')
+      .replace(/"/g,  '&quot;');
+  }
+
+  /* ── PUBLIC API ─────────────────────────────── */
+  return {
+    init,
+    showToast,
+    showModal,
+    getState: () => state,
+  };
+
+})();
+
+/* Auto-init on DOM ready */
+document.addEventListener('DOMContentLoaded', App.init);
+
+  </script>
+
+  <!-- PWA Controller: SW registration, install prompt, offline indicator -->
+  <script>
+    (() => {
+      /* ── Elements ── */
+      const installBanner  = document.getElementById('pwaInstallBanner');
+      const installBtn     = document.getElementById('pwaInstallBtn');
+      const dismissBtn     = document.getElementById('pwaInstallDismiss');
+      const offlineBar     = document.getElementById('offlineBar');
+      const updateBar      = document.getElementById('swUpdateBar');
+      const updateBtn      = document.getElementById('swUpdateBtn');
+
+      /* ── Install prompt (Android Chrome) ── */
+      let _deferredPrompt = null;
+
+      window.addEventListener('beforeinstallprompt', e => {
+        e.preventDefault();
+        _deferredPrompt = e;
+
+        // Don't show if already dismissed this session
+        if (!sessionStorage.getItem('pwa-banner-dismissed')) {
+          installBanner.removeAttribute('hidden');
+        }
+      });
+
+      installBtn?.addEventListener('click', async () => {
+        if (!_deferredPrompt) return;
+        installBanner.setAttribute('hidden', '');
+        _deferredPrompt.prompt();
+        const { outcome } = await _deferredPrompt.userChoice;
+        console.log('[PWA] Install outcome:', outcome);
+        _deferredPrompt = null;
+      });
+
+      dismissBtn?.addEventListener('click', () => {
+        installBanner.setAttribute('hidden', '');
+        sessionStorage.setItem('pwa-banner-dismissed', '1');
+      });
+
+      /* Hide banner if already installed */
+      window.addEventListener('appinstalled', () => {
+        installBanner.setAttribute('hidden', '');
+        _deferredPrompt = null;
+        console.log('[PWA] App installed');
+      });
+
+      /* ── Offline / online indicator ── */
+      function _setOnline(online) {
+        offlineBar[online ? 'setAttribute' : 'removeAttribute']('hidden', '');
+        if (!online) offlineBar.removeAttribute('hidden');
+        else         offlineBar.setAttribute('hidden', '');
+      }
+      _setOnline(navigator.onLine);
+      window.addEventListener('online',  () => _setOnline(true));
+      window.addEventListener('offline', () => _setOnline(false));
+
+      /* ── Service Worker registration ── */
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./service-worker.js', { scope: './' })
+            .then(reg => {
+              console.log('[SW] Registered. Scope:', reg.scope);
+
+              // Poll for updates on focus
+              document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'visible') reg.update();
+              });
+
+              // Detect waiting worker → show update bar
+              function _checkWaiting(reg) {
+                if (reg.waiting) {
+                  updateBar.removeAttribute('hidden');
+                }
+              }
+              _checkWaiting(reg);
+              reg.addEventListener('updatefound', () => {
+                const newWorker = reg.installing;
+                newWorker?.addEventListener('statechange', () => {
+                  if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                    updateBar.removeAttribute('hidden');
+                  }
+                });
+              });
+            })
+            .catch(err => console.warn('[SW] Registration failed:', err));
+
+          // Listen for SW_UPDATED message (sent by new SW on activate)
+          navigator.serviceWorker.addEventListener('message', event => {
+            if (event.data?.type === 'SW_UPDATED') {
+              console.log('[SW] Updated to', event.data.version);
+              updateBar.removeAttribute('hidden');
+            }
+          });
+        });
+      }
+
+      /* ── Update reload ── */
+      updateBtn?.addEventListener('click', () => {
+        navigator.serviceWorker.ready.then(reg => {
+          reg.waiting?.postMessage({ type: 'SKIP_WAITING' });
+          window.location.reload();
+        });
+      });
+    })();
+  </script>
+
+</body>
+</html>
